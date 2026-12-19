@@ -3,7 +3,7 @@
 ## v0.1.0 — 2026-12-18
 
 The first build: the speed test. It finds your share, sorts your games by console, plays the cartridge consoles
-and PlayStation, and writes a speed report to the share. It has not run on a real Apple TV yet.
+and PlayStation, and writes a speed report to the share. It has run in the tvOS simulator, not yet on a real Apple TV.
 
 ### Added
 - **Games from your share.** Find the server on your network or type its address, sign in, pick the folder. Games are sorted by console from their file names and folders.
@@ -13,4 +13,5 @@ and PlayStation, and writes a speed report to the share. It has not run on a rea
 - **Home and quit.** Quit backs up, then deletes the game's local copy. Home saves a state at once and keeps the copy for half an hour. Every launch clears whatever was left behind.
 - **The home screen.** Resume is one press from opening the app. Consoles sit in one row, each in its own colour, with a flicker of TV snow between them.
 - **Pause menu.** Save and load states with thumbnails, fast-forward, rewind on the 2D consoles, four picture filters, per-game options, disc changes.
+- **GameCube numbers for the speed test.** libretro's build of Dolphin stands in until the iCube engine is wired up, so the first report can say whether GameCube is worth it on this Apple TV.
 - **Speed readout and report.** Speed, frame rate, the slowest 1% of frames, memory and heat, shown while playing and written to `Snow Day/reports/speed-report.txt` on the share.

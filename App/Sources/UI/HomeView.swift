@@ -114,12 +114,16 @@ struct HomeView: View {
     static func played(_ record: GameRecord) -> String {
         var parts: [String] = []
         if let last = record.lastPlayed {
-            let formatter = RelativeDateTimeFormatter()
-            formatter.unitsStyle = .full
-            parts.append("Played " + formatter.localizedString(for: last, relativeTo: Date()))
+            if Date().timeIntervalSince(last) < 60 {
+                parts.append("Played just now")
+            } else {
+                let formatter = RelativeDateTimeFormatter()
+                formatter.unitsStyle = .full
+                parts.append("Played " + formatter.localizedString(for: last, relativeTo: Date()))
+            }
         }
         let minutes = Int(record.secondsPlayed / 60)
-        if minutes >= 60 { parts.append("\(minutes / 60) h \(minutes % 60) min in") } else if minutes > 0 { parts.append("\(minutes) min in") }
+        if minutes >= 60 { parts.append("\(minutes / 60) h \(minutes % 60) min in") } else if minutes > 0 { parts.append("\(minutes) min in") } else if record.secondsPlayed > 0 { parts.append("under a minute in") }
         return parts.joined(separator: " · ")
     }
 

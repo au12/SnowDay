@@ -6,11 +6,18 @@
 home screen, and saves that live on the server so nothing is lost when tvOS clears the Apple TV.
 
 > **Status: v0.1.0, the speed test.** The share, save, library and emulator-host code is tested (see
-> [Testing](docs/testing.md)). The Apple TV app itself **has not yet run on a real Apple TV**. Nothing below is
+> [Testing](docs/testing.md)). The Apple TV app builds, and runs in the tvOS simulator, but **has not yet run on a real Apple TV**. Nothing below is
 > a promise until it has. See [what works today](#what-works-today).
 
-There are no screenshots yet: they will come from the Apple TV simulator once the interface has been seen on a
-real one. The three home-screen concepts and the reasons for the one chosen are in [docs/design.md](docs/design.md).
+<p align="center"><img src="docs/screenshots/tv-home.jpg" alt="The home screen" width="820"></p>
+
+| | |
+|---|---|
+| ![A console's games](docs/screenshots/tv-console.jpg) | ![The pause menu over a running game](docs/screenshots/tv-pause.jpg) |
+| ![Settings](docs/screenshots/tv-settings.jpg) | |
+
+Pictures from the tvOS simulator, against a pretend share of made-up games (`screens.yml`). The covers are drawn
+from each game's name until box art is cached. Why the home screen looks like this: [docs/design.md](docs/design.md).
 
 ## What it plays
 
@@ -22,7 +29,7 @@ real one. The three home-screen concepts and the reasons for the one chosen are 
 | Game Boy Advance | mGBA | Loads from memory |
 | PlayStation | SwanStation, Beetle PSX HW or PCSX ReARMed | The speed test picks the default; needs your own BIOS |
 | Nintendo 64 | Mupen64Plus-Next (GLideN64) | Cached interpreter, no JIT |
-| GameCube | Dolphin (iCube build) | **Not in this build.** See [the plain truth about GameCube](docs/speed-test.md#gamecube) |
+| GameCube | Dolphin | **Speed test only**, through libretro's build. The iCube build comes later. See [the plain truth about GameCube](docs/speed-test.md#gamecube) |
 
 Snow Day writes no emulator of its own. It never uses JIT, never downloads code, and ships no games, BIOS files
 or game art. Every emulator's licence is listed in [docs/cores.md](docs/cores.md) and in the app under Settings.
@@ -74,7 +81,7 @@ record, and getting the build onto the Apple TV.
 | Saves: backup, versions, offline queue, conflicts, wiped device | Tested, including over real SMB |
 | Library scan, console detection, search | Tested |
 | Emulator host (libretro) | Tested on Linux with a hand-written NES program on the real Mesen core |
-| Apple TV app, Metal picture, sound, controllers, menus | Builds in CI for Apple TV and the simulator (Xcode 27.1). **Never run on an Apple TV** |
+| Apple TV app, Metal picture, sound, controllers, menus | Builds for Apple TV in CI. Runs in the tvOS simulator: screens draw, Mesen plays the test program, saves reach the share. **Never run on an Apple TV** |
 | Nintendo 64 and PlayStation hardware rendering (OpenGL ES) | Written, **never run** |
 | ParaLLEl-RDP and other Vulkan renderers | Not built yet |
 | GameCube | A stand-in for the speed test only (libretro's Dolphin), **never run**. The real engine, iCube's Dolphin, isn't wired up yet |

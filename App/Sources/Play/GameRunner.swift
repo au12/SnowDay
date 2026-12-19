@@ -67,6 +67,8 @@ final class GameRunner: ObservableObject, Identifiable {
     private var pauseHeld = false
     private var suspendedAt: Date?
     private var displayFPS = 60.0
+    private var vsyncs = 0
+    private var refreshRate = 60.0
     private let savedOptions: [String: String]
 
     static let slotCount = 4
@@ -101,7 +103,8 @@ final class GameRunner: ObservableObject, Identifiable {
         guard thread == nil else { return }
         self.layer = layer
         displayFPS = Double(max(UIScreen.main.maximumFramesPerSecond, 30))
-        let link = CADisplayLink(target: self, selector: #selector(vsync))
+        refreshRate = displayFPS
+        let link = CADisplayLink(target: self, selector: #selector(vsync(_:)))
         link.add(to: .main, forMode: .common)
         self.link = link
         let t = Thread { [weak self] in self?.run() }
@@ -113,7 +116,15 @@ final class GameRunner: ObservableObject, Identifiable {
         Task { await refreshSlots() }
     }
 
-    @objc private func vsync() { tick.signal() }
+    /// Counts real screen refreshes, apart from other wake-ups, and measures how often they come.
+    @objc private func vsync(_ link: CADisplayLink) {
+        let interval = link.targetTimestamp - link.timestamp
+        lock.withLock {
+            vsyncs += 1
+            if interval > 0.002, interval < 0.1 { refreshRate = refreshRate * 0.95 + (1 / interval) * 0.05 }
+        }
+        tick.signal()
+    }
 
     /// Run something on the emulation thread before the next frame.
     private func perform(_ block: @escaping (GameRunner) -> Void) {
@@ -351,10 +362,10 @@ final class GameRunner: ObservableObject, Identifiable {
             session.hardwareContextReady()
         }
         if av.aspect > 0.5, av.aspect < 3 { renderer.aspect = av.aspect }
-        // A console within 2% of the display's rate follows the display exactly; the sound bends to match.
-        let locked = abs(av.fps - displayFPS) / displayFPS < 0.02
-        let perTick = locked ? 1.0 : av.fps / displayFPS
-        meter = SpeedMeter(nativeFPS: locked ? displayFPS : av.fps)
+        // A console within 2% of the screen's rate follows the screen exactly; the sound bends to match. Otherwise
+        // frames are owed in proportion to the screen refreshes that actually happened, measured as they come.
+        // The meter always measures against the console's own rate, so the report's speed is the honest one.
+        meter = SpeedMeter(nativeFPS: av.fps)
 
         // Bring the saves back before the first frame.
         let vault = self.vault
@@ -397,14 +408,18 @@ final class GameRunner: ObservableObject, Identifiable {
         let console = game.console
         while true {
             _ = tick.wait(timeout: .now() + 0.05)
-            let (stop, isPaused, fast, pending): (Bool, Bool, Bool, [(GameRunner) -> Void]) = lock.withLock {
+            let (stop, isPaused, fast, pending, ticks, rate): (Bool, Bool, Bool, [(GameRunner) -> Void], Int, Double) = lock.withLock {
                 let c = commands
                 commands = []
-                return (stopping, pausedFlag, fastFlag, c)
+                let v = vsyncs
+                vsyncs = 0
+                return (stopping, pausedFlag, fastFlag, c, v, refreshRate)
             }
             for command in pending { command(self) }
             if stop { break }
             if isPaused { continue }
+            // Wake-ups that weren't a screen refresh (a command, the timeout) run no frames.
+            guard ticks > 0 else { continue }
             let keys = ControllerHub.shared.hotkeys(console: console)
             if keys.pause {
                 if !pauseHeld {
@@ -424,7 +439,11 @@ final class GameRunner: ObservableObject, Identifiable {
                 continue
             }
             let speedUp = fast || keys.fastForward
-            pace += speedUp ? perTick * 4 : perTick
+            // A late wake-up owes at most three frames, so a stall doesn't turn into a burst.
+            let locked = abs(av.fps - rate) / rate < 0.02
+            let perTick = locked ? 1.0 : av.fps / max(rate, 1)
+            let owed = perTick * Double(min(ticks, 3))
+            pace += speedUp ? owed * 4 : owed
             var frames = Int(pace)
             pace -= Double(frames)
             frames = min(frames, 8)

@@ -38,7 +38,11 @@ recent device and that slow games without JIT are the interpreter working as int
 The rule stands as agreed: five or more of ten games at full speed makes GameCube a full feature, one to four
 ships it marked experimental, none leaves it out. The report decides, not this paragraph.
 
-GameCube is not in v0.1.0. The Dolphin adapter is the next piece of the speed test.
+v0.1.0 measures GameCube with libretro's build of Dolphin, which runs in the same host as the other consoles,
+cached interpreter forced, no fastmem, native resolution. It is the same emulator as iCube's, built by a different
+project, so treat its numbers as a close estimate. Pick it under Settings, GameCube emulator, if it isn't already
+chosen. It draws through OpenGL ES by default; the software renderer is there as a fallback and will be slow.
+The iCube engine replaces it once its adapter is written.
 
 ## Nintendo 64 and PlayStation
 

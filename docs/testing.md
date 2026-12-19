@@ -14,15 +14,33 @@ What is tested, and where. A chat can't see the Apple TV, so this page is exact 
 | Library | 10 | Scanning a mixed share, cue sheets, playlists, multi-disc sets, GameCube and PlayStation images told apart, checksums, search with typos, sessions and the 30-minute rule, kept games, the speed report, the BIOS check, zip files |
 | Emulator host | 5 | **The real Mesen core** running a hand-written NES program from memory: picture, sound, battery RAM, save states, options. bsnes, SameBoy and mGBA load. Rewind and the audio queue by themselves |
 
+## Tested in the tvOS simulator (CI, by hand)
+
+`screens.yml` builds the app and Mesen (from source) for the simulator, launches it against a pretend share
+(`scripts/make-demo-share.sh`: made-up names, filler files, and Snow Day's own NES test program), and pushes
+pictures and logs to the `app-screens` branch.
+
+What it has shown so far:
+
+- The app starts, scans the folder and sorts 14 games into eight consoles.
+- The home, console, search, settings and setup screens draw. Pictures are on `app-screens`.
+- Mesen loads and runs the test program inside the app, the picture is drawn through Metal behind the pause menu,
+  and the game's battery save lands in `Snow Day/saves/nes/…/battery.srm` on the share.
+- It found one real bug: the Metal shader didn't compile, so no game could draw. Fixed.
+
+What it can't show: speed, heat, memory limits, sound you can hear, real controllers, the Siri Remote, a real SMB
+server, or anything about the A15. The simulator runs on a Mac with no real GPU.
+
 ## Tested only by compiling
 
-The Apple TV app: the interface, Metal, sound, controllers, the OpenGL ES bridge. CI builds it for the simulator
-and for the device once the build is green; see the latest run under Actions. Building is not running.
+The device build: CI builds it for Apple TV with Xcode 27.1 and all eight cores embedded. Building is not running.
+The OpenGL ES bridge (Nintendo 64, PlayStation hardware rendering) has not run anywhere.
 
 ## Not tested at all yet
 
 - Anything on a real Apple TV
-- Nintendo 64 (needs the OpenGL ES bridge on a device) and PlayStation with real games and a real BIOS
+- Nintendo 64 and PlayStation with real games and a real BIOS
+- GameCube (the speed-test stand-in has not run anywhere)
 - Speed, heat and memory: that is what the first build is for
 - TestFlight delivery
 - AMSMB2 on tvOS itself (the same library and version are tested on Linux)
