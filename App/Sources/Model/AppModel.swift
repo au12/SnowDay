@@ -24,6 +24,7 @@ final class AppModel: ObservableObject {
 
     let sessions: SessionStore
     let vault: SaveVault
+    let art: ArtCache
     private(set) var games: ShareClient?
     private(set) var saves: ShareClient?
     private var launchTask: Task<Void, Never>?
@@ -40,6 +41,7 @@ final class AppModel: ObservableObject {
         let caches = fm.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         sessions = SessionStore(caches: caches)
         vault = SaveVault(root: AppInfo.shareFolder, local: caches.appendingPathComponent("Vault"), emergency: DefaultsEmergencyStore())
+        art = ArtCache(directory: caches.appendingPathComponent("Art"))
     }
 
     /// First thing at launch: clear whatever a previous run left behind, then connect.
@@ -71,6 +73,7 @@ final class AppModel: ObservableObject {
         saves = share
         shareOnline = true
         await vault.attach(share)
+        await art.attach(share, folder: SharePath.join(AppInfo.shareFolder, "art"))
         library = Library()
         await rescan()
         // Pretend a few were played, so Continue and Recent have something to show.
@@ -115,6 +118,7 @@ final class AppModel: ObservableObject {
             _ = try await gamesClient.list("")
             shareOnline = true
             await vault.attach(savesClient)
+            await art.attach(savesClient, folder: SharePath.join(AppInfo.shareFolder, "art"))
             if let restored = try? await vault.restore(Library.key), let lib = try? Library.decode(restored.data) {
                 library = mergeLocalPlay(into: lib)
                 try? restored.data.write(to: localIndex, options: .atomic)

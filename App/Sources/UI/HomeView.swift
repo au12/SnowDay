@@ -270,7 +270,7 @@ struct GameTile: View {
         let record = model.library.record(game.id)
         Button { model.play(game) } label: {
             VStack(alignment: .leading, spacing: 10) {
-                GeneratedCover(game: game).aspectRatio(game.console.usesDiscs ? 1 : 0.82, contentMode: .fit)
+                CoverArt(game: game).aspectRatio(game.console.usesDiscs ? 1 : 0.82, contentMode: .fit)
                 HStack(spacing: 8) {
                     if record.favorite { Image(systemName: "star.fill").font(.system(size: 18)).foregroundStyle(Theme.warn) }
                     Text(game.title).font(Theme.body(24, weight: .semibold)).lineLimit(1)

@@ -33,7 +33,8 @@ Nothing has been confirmed on hardware yet. v0.1.0 is the first build to try.
 - [x] Home screen (concept C with the channel flicker), console screen, search, pause menu, one settings screen
 - [x] Setup: find servers, sign in, pick share and folder, second location when the share is read-only
 - [ ] Controller remapping per console
-- [ ] Box art matched by checksum or serial, cached and reloaded
+- [x] Box art by file name from libretro's thumbnail collection, kept on the Apple TV and copied to the share (tested on Linux)
+- [ ] Box art matched by checksum or serial, for files that aren't No-Intro or Redump named
 - [ ] **Done when:** Adam can set it up and resume a game without instructions
 
 ## Next

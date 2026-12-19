@@ -11,6 +11,7 @@ and PlayStation, and writes a speed report to the share. It has run in the tvOS 
 - **Saves that live on the share.** Battery saves, memory cards and save states are copied a few seconds after they change, and again on pause, Home and quit. Each copy goes up under a temporary name and is renamed into place, and the last five versions are kept.
 - **Waiting saves.** If the server is away, saves queue on the Apple TV and the game shows "not backed up yet" until they arrive.
 - **Home and quit.** Quit backs up, then deletes the game's local copy. Home saves a state at once and keeps the copy for half an hour. Every launch clears whatever was left behind.
+- **Box art.** Found by the game's file name in libretro's thumbnail collection, kept on the Apple TV and copied to `Snow Day/art` on the share. Games without art keep a cover drawn from their name.
 - **The home screen.** Resume is one press from opening the app. Consoles sit in one row, each in its own colour, with a flicker of TV snow between them.
 - **Pause menu.** Save and load states with thumbnails, fast-forward, rewind on the 2D consoles, four picture filters, per-game options, disc changes.
 - **GameCube numbers for the speed test.** libretro's build of Dolphin stands in until the iCube engine is wired up, so the first report can say whether GameCube is worth it on this Apple TV.

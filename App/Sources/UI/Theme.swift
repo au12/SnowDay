@@ -2,6 +2,7 @@
 // Nothing here uses the system's button styles, so no glass and no 3D chrome.
 // SPDX-License-Identifier: GPL-3.0-or-later
 import SwiftUI
+import UIKit
 import RetroKit
 
 enum Theme {
@@ -203,6 +204,28 @@ struct GeneratedCover: View {
                 .lineSpacing(8)
                 .lineLimit(4)
                 .padding(14)
+        }
+    }
+}
+
+/// The game's box art once it has been found, the generated cover until then (and for good if there is none).
+struct CoverArt: View {
+    let game: GameFile
+    @EnvironmentObject private var model: AppModel
+    @State private var image: UIImage?
+
+    var body: some View {
+        ZStack {
+            GeneratedCover(game: game)
+            if let image {
+                Color.black
+                Image(uiImage: image).resizable().interpolation(.medium).scaledToFit()
+            }
+        }
+        .clipped()
+        .task(id: game.id) {
+            guard image == nil, let data = await model.art.art(for: game), let picture = UIImage(data: data) else { return }
+            image = picture
         }
     }
 }
