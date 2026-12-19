@@ -29,7 +29,7 @@ case "${1:-}" in
   bind interfaces only = yes
   interfaces = 127.0.0.1
   log file = $ROOT/log/log.%m
-  log level = 2
+  log level = 3 auth:5 smb2:3
   pid directory = $ROOT/pid
   lock directory = $ROOT/lock
   state directory = $ROOT/state

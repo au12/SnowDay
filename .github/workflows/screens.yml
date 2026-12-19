@@ -5,6 +5,11 @@ name: App screenshots
 # app-screens branch (a chat can't download run artifacts). The simulator is not an Apple TV: see docs/testing.md.
 on:
   workflow_dispatch:
+    inputs:
+      only_smb:
+        description: Only the part that plays from a real SMB server
+        type: boolean
+        default: false
 
 concurrency:
   group: screens-${{ github.ref }}
@@ -37,6 +42,8 @@ jobs:
 
       - name: Run it in the simulator
         timeout-minutes: 35
+        env:
+          ONLY_SMB: ${{ inputs.only_smb && '1' || '0' }}
         run: scripts/simulator-run.sh build-sim/Build/Products/Debug-appletvsimulator/SnowDay.app shots
 
       - name: Push to the app-screens branch

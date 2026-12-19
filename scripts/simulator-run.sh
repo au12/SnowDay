@@ -59,6 +59,7 @@ launch() {
 }
 alive() { t 30 xcrun simctl spawn "$udid" launchctl list > "$out/alive.txt" 2>/dev/null; grep -q "$ID" "$out/alive.txt" && echo yes || echo NO; rm -f "$out/alive.txt"; }
 
+if [ "${ONLY_SMB:-0}" != "1" ]; then
 launch 01-home;                              sleep 9;  picture 01-home;     echo "home: running $(alive)"
 launch 02-console -SnowDayScreen console;    sleep 8;  picture 02-console;  echo "console: running $(alive)"
 launch 03-search -SnowDayScreen search;      sleep 8;  picture 03-search;   echo "search: running $(alive)"
@@ -70,6 +71,8 @@ sleep 15; picture 06-playing; say "playing: running $(alive)"
 sleep 40; picture 07-after-quit; say "after quit: running $(alive)"
 launch 08-pause -SnowDayPlay "Sled Dog Derby.nes" -SnowDayScreen pause -SnowDayRunAhead 1
 sleep 12; picture 08-pause; say "pause: running $(alive)"
+fi
+
 # The same game again, this time from a real SMB server on this Mac, if one was started (scripts/mac-samba.sh).
 if [ "${WITH_SMB:-1}" = "1" ]; then
   smbshare="$(mktemp -d)/smb"
@@ -83,6 +86,7 @@ if [ "${WITH_SMB:-1}" = "1" ]; then
     launch 10-smb-playing "${smbargs[@]}" -SnowDayPlay "Mitten Quest.nes" -SnowDayQuitAfter 30
     sleep 15; picture 10-smb-playing; sleep 30; picture 11-smb-after-quit; say "smb after quit: running $(alive)"
     (cd "$smbshare" && find "Snow Day" -type f 2> /dev/null | sort) > "$out/smb-share-files.txt"
+    sudo sh -c 'tail -n 120 /tmp/snowday-mac-samba/log/*' > "$out/smb-server-log.txt" 2>&1
     "$ROOT/scripts/mac-samba.sh" stop
   else
     say "No SMB server; skipping that part"
@@ -109,7 +113,8 @@ done
 find "$out" -type f -size 0 -delete
 echo "== collected"; ls -la "$out"
 echo "== share files"; cat "$out/share-files.txt"
-echo "== SMB share files"; cat "$out/smb-share-files.txt" 2>/dev/null || echo "(no SMB run)"; cat "$out/smb-start.txt" 2>/dev/null
+echo "== SMB share files"; cat "$out/smb-share-files.txt" 2>/dev/null || echo "(nothing written over SMB)"
+echo "== SMB server log"; grep -iE "error|denied|fail|NT_STATUS|auth" "$out/smb-server-log.txt" 2>/dev/null | head -40
 echo "== speed report"; cat "$out/speed-report.txt" 2>/dev/null || echo "(none)"
 echo "== app log (last 60 lines)"; tail -60 "$out/snowday.log" 2>/dev/null || { echo "(none on the share; the simulator's record instead)"; grep -v "^$" "$out/system-log.txt" 2>/dev/null | tail -40; }
 ls "$out"/crash-* > /dev/null 2>&1 && { echo "::warning::The app crashed in the simulator"; head -60 "$out"/crash-*; }
