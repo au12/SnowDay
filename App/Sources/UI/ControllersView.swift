@@ -28,11 +28,12 @@ struct ControllersView: View {
             }
             .padding(.vertical, 8)
 
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 20), GridItem(.flexible(), spacing: 20)], alignment: .leading, spacing: 14) {
             ForEach(ButtonMap.layout(for: console), id: \.button) { entry in
                 let held = map.physical(for: entry.button)
                 Button { learning = entry.button; waitForRelease = true } label: {
                     HStack {
-                        Text("\(console.name) \(entry.name)").font(Theme.body(28, weight: .semibold))
+                        Text(entry.name).font(Theme.body(28, weight: .semibold))
                         Spacer()
                         if learning == entry.button {
                             Text("Press a button…").font(Theme.body(26)).foregroundStyle(Theme.warn)
@@ -40,13 +41,15 @@ struct ControllersView: View {
                             if let symbol = ControllerHub.shared.symbol(for: held) {
                                 Image(systemName: symbol).font(.system(size: 30, weight: .semibold))
                             }
-                            Text(PadNames.name(held)).font(Theme.body(26))
+                            Text(PadNames.name(held)).font(Theme.body(24)).lineLimit(1)
                         }
                     }
-                    .frame(maxWidth: 1100)
+                    .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(FlatButtonStyle(accent: console.color))
+                .buttonStyle(FlatButtonStyle(accent: console.color, padding: EdgeInsets(top: 14, leading: 24, bottom: 14, trailing: 24)))
             }
+            }
+            .frame(maxWidth: 1600)
 
             HStack(spacing: 18) {
                 Button("Standard layout") { model.updateSettings { $0.buttonMaps[console.rawValue] = nil } }
@@ -54,11 +57,11 @@ struct ControllersView: View {
                 Button("Back", action: close).buttonStyle(FlatButtonStyle()).font(Theme.body(26, weight: .semibold))
             }
             .padding(.top, 10)
-            Text("Choose a \(console.name) button, then press the controller button you want for it. The button it replaces takes the old job, so nothing is ever lost. The right stick is always the Nintendo 64's C buttons.")
-                .font(Theme.body(22)).foregroundStyle(Theme.dim).frame(maxWidth: 1300, alignment: .leading)
+            Text("Choose a \(console.name) button, then press the one you want for it. The button it replaces takes the old job.")
+                .font(Theme.body(22)).foregroundStyle(Theme.dim).frame(maxWidth: 1600, alignment: .leading)
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 80).padding(.vertical, 56)
+        .padding(.horizontal, 80).padding(.vertical, 40)
         .onAppear { names = ControllerHub.shared.names }
         .onExitCommand { if learning != nil { learning = nil } else { close() } }
         // Listen for the next press while a button is being learned. The press that chose the row is let go first.

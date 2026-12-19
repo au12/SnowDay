@@ -13,9 +13,12 @@ case "${1:-}" in
     share="$2"
     brew list samba > /dev/null 2>&1 || brew install samba > /dev/null 2>&1 || { echo "Homebrew's Samba wouldn't install" >&2; exit 1; }
     prefix="$(brew --prefix samba)"
-    smbd="$(ls "$prefix"/sbin/smbd "$prefix"/bin/smbd 2>/dev/null | head -1)"
-    smbpasswd="$(ls "$prefix"/bin/smbpasswd "$prefix"/sbin/smbpasswd 2>/dev/null | head -1)"
-    [ -x "$smbd" ] && [ -x "$smbpasswd" ] || { echo "No smbd or smbpasswd under $prefix" >&2; exit 1; }
+    # Homebrew renames some of Samba's programs so they don't clash with macOS's own (samba-dot-org-smbd).
+    smbd="$(find "$prefix/" \( -name smbd -o -name 'samba-dot-org-smbd' \) -type f -perm -u+x 2>/dev/null | head -1)"
+    smbpasswd="$(find "$prefix/" \( -name smbpasswd -o -name 'samba-dot-org-smbpasswd' \) -type f -perm -u+x 2>/dev/null | head -1)"
+    if [ -z "$smbd" ] || [ -z "$smbpasswd" ]; then
+      echo "No smbd or smbpasswd under $prefix. Programs there:" >&2; find "$prefix/" -path '*bin/*' -type f 2>/dev/null | head -40 >&2; exit 1
+    fi
     mkdir -p "$ROOT"/{lock,state,cache,private,log,ncalrpc,pid}
     cat > "$ROOT/smb.conf" <<CONF
 [global]
