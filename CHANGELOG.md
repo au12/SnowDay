@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+- **A folder the app can't read no longer stops the whole scan.** It is listed among the skipped files instead. Snow Day's own folder on the share (saves, BIOS files, art) is no longer scanned for games, so a BIOS file can't show up as a PlayStation disc.
+- **When the Apple TV's Keychain won't keep the share's password,** Snow Day now says so in its log and remembers the password until it quits, instead of signing in with none.
+
 ### Added
 - **Move any button.** Settings, Controllers: pick a console, choose one of its buttons and press the controller button you want for it. The button it replaces takes the old job, so nothing is ever unreachable. Each console keeps its own layout, with the console's own button names (Cross and Circle on PlayStation, Z on Nintendo 64), and the controller's own symbols.
 - **GameCube emulator choice** in Settings, next to PlayStation and Nintendo 64.

@@ -11,6 +11,7 @@ public final class FaultyShareClient: ShareClient, @unchecked Sendable {
         case failMoves(after: Int)         // the next N moves work, then the connection drops
         case truncateWrites(to: Int)       // a write stores only the first N bytes, then the connection drops
         case slow(seconds: Double)
+        case refuseFolder(String)          // listing this one folder fails with accessDenied
     }
 
     private let inner: ShareClient
@@ -39,7 +40,11 @@ public final class FaultyShareClient: ShareClient, @unchecked Sendable {
         }
     }
 
-    public func list(_ path: String) async throws -> [ShareEntry] { try await gate(write: false); return try await inner.list(path) }
+    public func list(_ path: String) async throws -> [ShareEntry] {
+        try await gate(write: false)
+        for fault in current() { if case .refuseFolder(let folder) = fault, SharePath.normalize(path) == SharePath.normalize(folder) { throw ShareError.accessDenied(path) } }
+        return try await inner.list(path)
+    }
     public func stat(_ path: String) async throws -> ShareEntry { try await gate(write: false); return try await inner.stat(path) }
     public func read(_ path: String, offset: Int64, length: Int) async throws -> Data {
         try await gate(write: false)

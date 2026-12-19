@@ -171,7 +171,7 @@ final class AppModel: ObservableObject {
         scanCount = 0
         defer { scanning = false }
         do {
-            let result = try await GameScanner().scan(games) { count in
+            let result = try await GameScanner().scan(games, skipping: [AppInfo.shareFolder]) { count in
                 Task { @MainActor in self.scanCount = count }
             }
             library.apply(scan: result.games)

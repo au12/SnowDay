@@ -118,15 +118,28 @@ public extension ShareClient {
 
     /// Every file under `root`, depth first. Folders whose names start with "." or "@" are skipped
     /// (recycle bins, snapshots, the app's own history folders).
-    func walk(_ root: String, maxDepth: Int = 8, visit: (ShareEntry) async throws -> Void) async throws {
+    /// A folder below the root that can't be read is passed to `unreadable` and skipped; only the root itself
+    /// failing stops the walk. Folders named in `skipping` (paths from the root) are left out entirely.
+    func walk(_ root: String, maxDepth: Int = 8, skipping: Set<String> = [], unreadable: ((String, ShareError) -> Void)? = nil,
+              visit: (ShareEntry) async throws -> Void) async throws {
+        let skip = Set(skipping.map { SharePath.normalize($0).lowercased() })
         var stack: [(String, Int)] = [(root, 0)]
         while let (dir, depth) = stack.popLast() {
             try Task.checkCancellation()
-            let entries = try await list(dir).sorted { $0.path < $1.path }
+            let entries: [ShareEntry]
+            do {
+                entries = try await list(dir).sorted { $0.path < $1.path }
+            } catch let error as ShareError where dir != root {
+                // A share that has gone away stops the scan; one folder that refuses doesn't.
+                if error.isConnectivity || error == .cancelled { throw error }
+                unreadable?(dir, error)
+                continue
+            }
             for entry in entries {
                 let name = entry.name
-                if name.hasPrefix(".") || name.hasPrefix("@") || name.hasPrefix("$") { continue }
+                if name.hasPrefix(".") || name.hasPrefix("@") || name.hasPrefix("$") || name.hasPrefix("#") { continue }
                 if entry.isDirectory {
+                    if skip.contains(SharePath.normalize(entry.path).lowercased()) { continue }
                     if depth < maxDepth { stack.append((entry.path, depth + 1)) }
                 } else {
                     try await visit(entry)

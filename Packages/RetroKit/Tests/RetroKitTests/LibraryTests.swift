@@ -302,3 +302,21 @@ final class ZipTests: XCTestCase {
         XCTAssertThrowsError(try bad.extract(bad.entries[0]), "a damaged game is refused, not played")
     }
 }
+
+final class ScanResilienceTests: XCTestCase {
+    func testAnUnreadableFolderIsSkippedAndTheAppFolderIsLeftOut() async throws {
+        let root = tempDir("scan-resilience")
+        let fm = FileManager.default
+        try fm.createDirectory(at: root.appendingPathComponent("NES"), withIntermediateDirectories: true)
+        try tinyNESROM().write(to: root.appendingPathComponent("NES/Snowball Fight.nes"))
+        try fm.createDirectory(at: root.appendingPathComponent("Snow Day/bios"), withIntermediateDirectories: true)
+        try Data(count: 512).write(to: root.appendingPathComponent("Snow Day/bios/scph5501.bin"))
+        try fm.createDirectory(at: root.appendingPathComponent("Locked"), withIntermediateDirectories: true)
+        let share = FaultyShareClient(LocalShareClient(root: root))
+        share.set(.refuseFolder("Locked"))
+        let result = try await GameScanner().scan(share, skipping: ["Snow Day"])
+        XCTAssertEqual(result.games.map(\.title), ["Snowball Fight"])
+        XCTAssertTrue(result.skipped.contains { $0.path == "Locked" }, "the refusal is reported, not fatal")
+        XCTAssertFalse(result.games.contains { $0.path.hasPrefix("Snow Day") }, "BIOS files in the app's folder aren't games")
+    }
+}

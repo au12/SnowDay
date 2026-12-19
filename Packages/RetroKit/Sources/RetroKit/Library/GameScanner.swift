@@ -140,13 +140,19 @@ public struct GameScanner: Sendable {
         return nil
     }
 
-    public func scan(_ share: ShareClient, root: String = "", progress: (@Sendable (Int) -> Void)? = nil) async throws -> Result {
+    /// `skipping` is folders to leave out, such as the app's own folder of saves and BIOS files.
+    public func scan(_ share: ShareClient, root: String = "", skipping: Set<String> = [], progress: (@Sendable (Int) -> Void)? = nil) async throws -> Result {
         var entries: [ShareEntry] = []
-        try await share.walk(root) { entry in
+        var refused: [(String, String)] = []
+        try await share.walk(root, skipping: skipping, unreadable: { folder, error in
+            refused.append((folder, "This folder couldn't be read: \(error.plainDescription)"))
+        }) { entry in
             entries.append(entry)
             if entries.count % 200 == 0 { progress?(entries.count) }
         }
-        return try await build(entries, share: share)
+        var result = try await build(entries, share: share)
+        result.skipped.append(contentsOf: refused)
+        return result
     }
 
     /// Classifies a flat list of files. `share` is only used for the small reads that settle ambiguous files.
