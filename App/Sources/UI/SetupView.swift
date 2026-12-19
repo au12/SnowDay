@@ -212,6 +212,9 @@ struct SettingsView: View {
                         model.updateSettings { $0.filter = next }
                     }
                     row("Speed readout while playing", model.settings.showSpeed ? "On" : "Off") { model.updateSettings { $0.showSpeed.toggle() } }
+                    row("Run-ahead on 2D consoles", model.settings.runAhead == 0 ? "Off" : model.settings.runAhead == 1 ? "1 frame" : "2 frames") {
+                        model.updateSettings { $0.runAhead = ($0.runAhead + 1) % 3 }
+                    }
                     row("Controllers", controllersLabel) { showControllers = true }
                     ForEach([Console.ps1, Console.n64, Console.gamecube], id: \.self) { console in
                         row("\(console.name) emulator", emulatorLabel(console)) { cycleEmulator(console) }

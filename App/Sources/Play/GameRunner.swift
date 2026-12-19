@@ -39,6 +39,8 @@ final class GameRunner: ObservableObject, Identifiable {
     @Published var diskCount = 0
     @Published var diskIndex = 0
     @Published var finished = false
+    /// Frames run ahead and thrown away each frame, to take the game's own input lag out (2D consoles only).
+    @Published var runAhead = 0
 
     // Emulation thread state.
     private var thread: Thread?
@@ -70,6 +72,8 @@ final class GameRunner: ObservableObject, Identifiable {
     private var vsyncs = 0
     private var refreshRate = 60.0
     private let savedOptions: [String: String]
+    private var runAheadFlag = 0
+    static let runAheadKey = "snowday.runahead"
 
     static let slotCount = 4
 
@@ -87,7 +91,13 @@ final class GameRunner: ObservableObject, Identifiable {
         self.sessionRecord = prepared.session
         self.showReadout = model.settings.showSpeed
         let record = model.library.record(game.id)
-        self.savedOptions = record.options
+        // Snow Day's own per-game choices live beside the core's options but never reach the core.
+        self.savedOptions = record.options.filter { !$0.key.hasPrefix("snowday.") }
+        if game.console.supportsRewind {
+            let ahead = record.options[GameRunner.runAheadKey].flatMap(Int.init) ?? model.settings.runAhead
+            self.runAhead = min(max(ahead, 0), 2)
+            self.runAheadFlag = self.runAhead
+        }
         self.filter = record.filter.flatMap { PictureFilter(rawValue: $0) } ?? (game.console.isHandheld && model.settings.filter == .crt ? .lcd : model.settings.filter)
     }
 
@@ -158,6 +168,16 @@ final class GameRunner: ObservableObject, Identifiable {
     }
 
     func reset() { perform { $0.session?.reset() } }
+
+    /// Off, one frame, two frames, then off again.
+    @MainActor
+    func cycleRunAhead() {
+        guard game.console.supportsRewind else { return }
+        runAhead = (runAhead + 1) % 3
+        let value = runAhead
+        lock.withLock { runAheadFlag = value }
+        model?.library.records[game.id, default: GameRecord()].options[GameRunner.runAheadKey] = String(value)
+    }
 
     @MainActor
     func setOption(_ key: String, _ value: String) {
@@ -408,12 +428,12 @@ final class GameRunner: ObservableObject, Identifiable {
         let console = game.console
         while true {
             _ = tick.wait(timeout: .now() + 0.05)
-            let (stop, isPaused, fast, pending, ticks, rate): (Bool, Bool, Bool, [(GameRunner) -> Void], Int, Double) = lock.withLock {
+            let (stop, isPaused, fast, pending, ticks, rate, ahead): (Bool, Bool, Bool, [(GameRunner) -> Void], Int, Double, Int) = lock.withLock {
                 let c = commands
                 commands = []
                 let v = vsyncs
                 vsyncs = 0
-                return (stopping, pausedFlag, fastFlag, c, v, refreshRate)
+                return (stopping, pausedFlag, fastFlag, c, v, refreshRate, runAheadFlag)
             }
             for command in pending { command(self) }
             if stop { break }
@@ -448,12 +468,27 @@ final class GameRunner: ObservableObject, Identifiable {
             pace -= Double(frames)
             frames = min(frames, 8)
             for i in 0..<frames {
+                let last = i == frames - 1
                 let t0 = CACurrentMediaTime()
-                session.run(video: i == frames - 1, audio: !speedUp, fastForward: speedUp)
+                var state: Data?
+                if ahead > 0, !speedUp, last {
+                    // Run-ahead: run the real frame without drawing it, keep its state, run ahead with the same input and
+                    // show that picture, then go back. The game answers a press that many frames sooner.
+                    session.run(video: false, audio: true)
+                    state = try? session.saveState()
+                    if let saved = state {
+                        for k in 1...ahead { session.run(video: k == ahead, audio: false) }
+                        try? session.loadState(saved)
+                    } else {
+                        session.run(video: true, audio: false)
+                    }
+                } else {
+                    session.run(video: last, audio: !speedUp, fastForward: speedUp)
+                }
                 let t1 = CACurrentMediaTime()
                 if !speedUp { meter.tick(at: t1, shown: !session.lastFrameRepeated, coreSeconds: t1 - t0) }
                 frameCounter += 1
-                if let rewind, frameCounter % 2 == 0, let state = try? session.saveState() { rewind.push(state) }
+                if let rewind, frameCounter % 2 == 0, let snapshot = state ?? (try? session.saveState()) { rewind.push(snapshot) }
             }
             if frames > 0 { renderer.present() }
             if frameCounter % 120 == 0 { housekeeping() }

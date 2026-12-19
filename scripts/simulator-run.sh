@@ -68,7 +68,7 @@ launch 05-setup -SnowDayScreen setup;        sleep 8;  picture 05-setup;    echo
 launch 06-playing -SnowDayPlay "Snowball Fight.nes" -SnowDayQuitAfter 40
 sleep 15; picture 06-playing; say "playing: running $(alive)"
 sleep 40; picture 07-after-quit; say "after quit: running $(alive)"
-launch 08-pause -SnowDayPlay "Sled Dog Derby.nes" -SnowDayScreen pause
+launch 08-pause -SnowDayPlay "Sled Dog Derby.nes" -SnowDayScreen pause -SnowDayRunAhead 1
 sleep 12; picture 08-pause; say "pause: running $(alive)"
 # The same game again, this time from a real SMB server on this Mac, if one was started (scripts/mac-samba.sh).
 if [ "${WITH_SMB:-1}" = "1" ]; then

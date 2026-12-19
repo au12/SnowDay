@@ -159,6 +159,9 @@ struct PauseMenu: View {
             runner.setFilter(all[(all.firstIndex(of: runner.filter)! + 1) % all.count])
         }
         item("Speed readout", runner.showReadout ? "On" : "Off") { runner.showReadout.toggle() }
+        if runner.game.console.supportsRewind {
+            item("Run-ahead", runner.runAhead == 0 ? "Off" : runner.runAhead == 1 ? "1 frame" : "2 frames") { runner.cycleRunAhead() }
+        }
         if runner.diskCount > 1 { item("Change disc", "Disc \(runner.diskIndex + 1) of \(runner.diskCount)") { page = .discs } }
         if !runner.options.isEmpty { item("Options for this game") { page = .options } }
         item("Restart the game") { runner.reset(); runner.setPaused(false) }

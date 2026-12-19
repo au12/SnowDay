@@ -48,7 +48,8 @@ The Dolphin adapter, memory cards, per-game settings. Only if the speed test say
 **Done when:** the games that passed Phase 0 hold full speed for 30 minutes.
 
 ### Phase 5: polish, in the order Adam chooses
-Run-ahead on the 2D consoles. Recent games in Top Shelf. Cheats. RetroAchievements. Profiles for family members.
+- [x] Run-ahead on the 2D consoles (compiled and run in the simulator only)
+Recent games in Top Shelf. Cheats. RetroAchievements. Profiles for family members.
 Starting disc games while they copy.
 
 ## Deferred

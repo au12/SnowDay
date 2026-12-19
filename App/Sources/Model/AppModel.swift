@@ -68,6 +68,7 @@ final class AppModel: ObservableObject {
         let screen = defaults.string(forKey: "SnowDayScreen") ?? ""
         log("Demo share at \(folder.path), screen '\(screen)'.")
         if screen == "setup" { stage = .setup; return }
+        settings.runAhead = defaults.integer(forKey: "SnowDayRunAhead")
         library = Library()
         if let smb = defaults.string(forKey: "SnowDaySMB") {
             // A real SMB server on the Mac running the simulator: host:port/share, signed in as a test user.

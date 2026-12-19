@@ -58,6 +58,8 @@ struct Settings: Codable, Equatable {
     var preferredCore: [String: String] = [:]       // console → core id
     var preferredRenderer: [String: String] = [:]   // core id → renderer id
     var buttonMaps: [String: ButtonMap] = [:]        // console → remapped buttons
+    /// Run-ahead frames for the 2D consoles when a game has no choice of its own. 0 is off.
+    var runAhead = 0
 
     init() {}
 
@@ -72,6 +74,7 @@ struct Settings: Codable, Equatable {
         preferredCore = try c.decodeIfPresent([String: String].self, forKey: .preferredCore) ?? [:]
         preferredRenderer = try c.decodeIfPresent([String: String].self, forKey: .preferredRenderer) ?? [:]
         buttonMaps = try c.decodeIfPresent([String: ButtonMap].self, forKey: .buttonMaps) ?? [:]
+        runAhead = try c.decodeIfPresent(Int.self, forKey: .runAhead) ?? 0
     }
 
     static let key = "settings.v1"
