@@ -14,6 +14,7 @@ public actor SaveVault {
         public var lastError: ShareError?
         public var lastBackup: Date?
         public var online = false
+        public init() {}
     }
 
     public enum Source: Sendable, Equatable {

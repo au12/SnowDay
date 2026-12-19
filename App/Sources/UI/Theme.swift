@@ -36,10 +36,10 @@ struct FlatButtonStyle: ButtonStyle {
     var fill: Color = Theme.panel
 
     func makeBody(configuration: Configuration) -> some View {
-        Body(configuration: configuration, style: self)
+        Face(configuration: configuration, style: self)
     }
 
-    private struct Body: View {
+    private struct Face: View {
         let configuration: ButtonStyleConfiguration
         let style: FlatButtonStyle
         @Environment(\.isFocused) private var focused
