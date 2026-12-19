@@ -52,6 +52,11 @@ Out of scope: other consoles, netplay, downloading cores, hosting or finding ROM
 - **GameCube has a stand-in.** `dolphin_libretro` is in the catalog only so the first speed report has GameCube
   numbers. Decision 1 stands: the engine that ships is iCube's. Remove the stand-in when the adapter exists.
 
+- **Cores built from source need `TVOS_DEPLOYMENT_TARGET=17.0`.** Makefiles that pass no minimum-version flag
+  otherwise get the SDK's (27.0). Tools a prepare step builds for the Mac must not see it.
+- **thumbnails.libretro.com stopped serving files.** Box art comes from the libretro-thumbnails repositories on
+  raw.githubusercontent.com.
+
 ## Layout
 
 | Path | What |

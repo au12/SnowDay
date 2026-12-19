@@ -26,7 +26,7 @@ Nothing has been confirmed on hardware yet. v0.1.0 is the first build to try.
 - [x] The four cartridge cores load in the host (tested on Linux)
 - [x] Zip archives
 - [ ] 7z archives
-- [ ] Cores built from source at the pinned commits (`scripts/build-cores.sh`)
+- [x] Cores built from source at the pinned commits (`scripts/build-cores.sh`, `cores.yml`): all eight build
 - [ ] **Done when:** saves survive pulling the network cable, force-quitting and reinstalling, on the Apple TV
 
 ### Phase 2: interface

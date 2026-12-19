@@ -30,11 +30,13 @@ one), **Snes9x** (non-commercial licence, incompatible with the GPL), **Angrylio
 
 `Cores/cores.lock` lists each core's source repository, a pinned commit and its file on the libretro buildbot.
 
-- **v0.1.0 uses the buildbot's nightly builds** (`scripts/fetch-cores.sh`), which is fine for a first test. Each
-  file's SHA-256 is recorded in `cores.json` inside the app.
-- **After that, cores are built from source** at the pinned commits with `scripts/build-cores.sh`. It handles the
-  cores that build with `make`. So far CI has built only Mesen this way, for the simulator; the others are
-  untried, and SwanStation and Dolphin (CMake) aren't handled yet.
+- **v0.1.0 used the buildbot's nightly builds** (`scripts/fetch-cores.sh`) for its first test.
+- **Since then, cores are built from source** at the pinned commits (`scripts/build-cores.sh`, run by
+  `cores.yml`, one job per core). All eight build for Apple TV with Xcode 27.1, each with a tvOS 17 floor. A few
+  need a small prepare step in `Cores/patches/`: SameBoy assembles its own boot ROMs first (with RGBDS), and
+  Mupen64Plus-Next's bundled libpng and zlib get one line each taken out that mistakes the tvOS SDK for classic
+  Mac OS. The Apple TV build uses these, and falls back to the buildbot only for a core that didn't build and
+  for the GameCube stand-in. `cores.json` inside the app records where each one came from and its SHA-256.
 
 ### The GameCube stand-in
 
