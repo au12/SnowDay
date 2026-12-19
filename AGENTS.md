@@ -43,6 +43,15 @@ Out of scope: other consoles, netplay, downloading cores, hosting or finding ROM
 - **libsmb2 reports several failures as "operation not permitted".** `SMBShareClient` checks whether the server
   answers on its port to tell "away" from "refused".
 
+- **A nested view named `Body` inside a `ButtonStyle` breaks the build:** it collides with the protocol's own
+  `Body`. Call it something else.
+- **Every public type the app constructs needs a `public init`** in RetroKit. Linux tests don't catch a missing one.
+- **`Cores/cores.lock` is read by shell scripts.** No `xargs` on its lines: an apostrophe in a comment stops it.
+- **A cancelled Actions job can lose its whole log.** Anything that might hang (the simulator) gets a time limit
+  inside the script instead, so the step ends on its own and the log survives.
+- **GameCube has a stand-in.** `dolphin_libretro` is in the catalog only so the first speed report has GameCube
+  numbers. Decision 1 stands: the engine that ships is iCube's. Remove the stand-in when the adapter exists.
+
 ## Layout
 
 | Path | What |
@@ -51,7 +60,7 @@ Out of scope: other consoles, netplay, downloading cores, hosting or finding ROM
 | `Packages/RetroKit/Sources/CRetroHost` | The libretro host in plain C |
 | `App/Sources` | The tvOS app: model, player, interface |
 | `Cores/cores.lock` | Each core's source, pinned commit and buildbot file |
-| `scripts/` | Core fetching and packaging, the Samba test server, the brand generator |
+| `scripts/` | Core fetching, building and packaging, the Samba test server, the simulator run, the brand generator |
 
 ## Rules for work here
 
@@ -60,6 +69,9 @@ Out of scope: other consoles, netplay, downloading cores, hosting or finding ROM
 - **A save must never be lost.** Any change to `SaveVault` needs a test that breaks the connection at the new step.
 - **Say what was tested where.** CI and the simulator are not an Apple TV. The README's "What works today" table
   is the record; keep it honest.
+- **The simulator run** (`screens.yml`, started by hand) builds Mesen from source, launches the app against a
+  pretend share and pushes pictures, the app log and the speed report to the `app-screens` branch. The demo mode
+  it uses (`-SnowDayDemo`) exists only in simulator builds.
 - **Tests:** `cd Packages/RetroKit && swift test` (Swift 6.1). Set the variables printed by
   `scripts/samba-test-server.sh start` to include the Samba tests, and `LIBRETRO_CORES_DIR` for the core tests.
 

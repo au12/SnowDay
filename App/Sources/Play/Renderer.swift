@@ -55,7 +55,7 @@ final class Renderer {
         float2 g = (centre - clamp(centre, -range, range)) * scale + 0.5;
         return t.sample(s, (base + g) / src * crop).rgb;
     }
-    fragment float4 fmain(VOut in, texture2d<float> t [[texture(0)]], sampler s [[sampler(0)]], constant Uniforms &u [[buffer(0)]]) {
+    fragment float4 fmain(VOut in [[stage_in]], texture2d<float> t [[texture(0)]], sampler s [[sampler(0)]], constant Uniforms &u [[buffer(0)]]) {
         float2 uv = in.uv;
         if (u.flip > 0.5) { uv.y = 1.0 - uv.y; }
         float3 c;

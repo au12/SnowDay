@@ -13,6 +13,7 @@ Snow Day is GPL-3.0. Every piece below is compatible with it.
 | PlayStation | PCSX ReARMed | GPL-2.0-or-later | [libretro/pcsx_rearmed](https://github.com/libretro/pcsx_rearmed) | `e18c574` |
 | Nintendo 64 | Mupen64Plus-Next (GLideN64, ParaLLEl-RDP) | GPL-2.0-or-later (ParaLLEl-RDP is MIT) | [libretro/mupen64plus-libretro-nx](https://github.com/libretro/mupen64plus-libretro-nx) | `8623e49` |
 | GameCube | Dolphin, iCube build (not yet included) | GPL-2.0-or-later | [Provenance-Emu/iCube](https://github.com/Provenance-Emu/iCube) | core `eda0a2cf4a` |
+| GameCube (speed test only) | Dolphin, libretro build | GPL-2.0-or-later | [libretro/dolphin](https://github.com/libretro/dolphin) | `255dd77` |
 
 Also included:
 
@@ -31,7 +32,17 @@ one), **Snes9x** (non-commercial licence, incompatible with the GPL), **Angrylio
 
 - **v0.1.0 uses the buildbot's nightly builds** (`scripts/fetch-cores.sh`), which is fine for a first test. Each
   file's SHA-256 is recorded in `cores.json` inside the app.
-- **After that, cores are built from source** at the pinned commits. That script is not written yet.
+- **After that, cores are built from source** at the pinned commits with `scripts/build-cores.sh`. It handles the
+  cores that build with `make`. So far CI has built only Mesen this way, for the simulator; the others are
+  untried, and SwanStation and Dolphin (CMake) aren't handled yet.
+
+### The GameCube stand-in
+
+The GameCube engine meant to ship is iCube's build of Dolphin, which needs its own adapter. That adapter isn't
+written. So that the first speed report can still answer the GameCube question, v0.1.0 carries libretro's build
+of Dolphin, which runs in the same host as the other consoles. Both are Dolphin running its cached interpreter,
+so their speed should be close, but they are not the same build: treat the stand-in's numbers as a good estimate,
+not the final word. It shows in the app as "Dolphin (libretro build, speed test)".
 
 The app never downloads a core. Everything it can run is inside the signed bundle.
 

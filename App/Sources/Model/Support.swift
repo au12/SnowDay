@@ -53,7 +53,8 @@ struct Settings: Codable, Equatable {
     var saves: ShareAddress?
     var keep: KeepPolicy = .deleteOnQuit
     var filter: PictureFilter = .sharp
-    var showSpeed = false
+    /// On by default while the app is a speed test (0.x). Turn the default off for 1.0.
+    var showSpeed = true
     var preferredCore: [String: String] = [:]       // console → core id
     var preferredRenderer: [String: String] = [:]   // core id → renderer id
 

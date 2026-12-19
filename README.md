@@ -74,10 +74,10 @@ record, and getting the build onto the Apple TV.
 | Saves: backup, versions, offline queue, conflicts, wiped device | Tested, including over real SMB |
 | Library scan, console detection, search | Tested |
 | Emulator host (libretro) | Tested on Linux with a hand-written NES program on the real Mesen core |
-| Apple TV app, Metal picture, sound, controllers, menus | Written. **Never run on hardware** |
+| Apple TV app, Metal picture, sound, controllers, menus | Builds in CI for Apple TV and the simulator (Xcode 27.1). **Never run on an Apple TV** |
 | Nintendo 64 and PlayStation hardware rendering (OpenGL ES) | Written, **never run** |
 | ParaLLEl-RDP and other Vulkan renderers | Not built yet |
-| GameCube | Not built yet |
+| GameCube | A stand-in for the speed test only (libretro's Dolphin), **never run**. The real engine, iCube's Dolphin, isn't wired up yet |
 | Box art, 7z, run-ahead, cheats, RetroAchievements, Top Shelf | Not built yet; see the [roadmap](ROADMAP.md) |
 
 ## Known limits

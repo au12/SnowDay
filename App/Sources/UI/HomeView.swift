@@ -171,8 +171,8 @@ struct HomeView: View {
     private var saveText: String {
         if model.saveStatus.pending > 0 { return "\(model.saveStatus.pending) not backed up yet" }
         if let last = model.saveStatus.lastBackup {
-            let formatter = RelativeDateTimeFormatter()
-            return "backed up " + formatter.localizedString(for: last, relativeTo: Date())
+            if Date().timeIntervalSince(last) < 60 { return "backed up just now" }
+            return "backed up " + RelativeDateTimeFormatter().localizedString(for: last, relativeTo: Date())
         }
         return "all backed up"
     }
