@@ -3,9 +3,9 @@
 # scripts/fetch-cores.sh takes the libretro buildbot's nightly instead, which is only for the first speed test.
 mesen_libretro            | https://github.com/libretro/Mesen                   | db07fcfce64cb09e95b4c61bff39d94c457eeddb | make:Libretro          | mesen_libretro_tvos.dylib.zip
 bsnes_libretro            | https://github.com/libretro/bsnes-libretro          | f9344df74b3a6de49996cd4841038443ef595502 | make:.                 | bsnes_libretro_tvos.dylib.zip
-sameboy_libretro          | https://github.com/LIJI32/SameBoy                   | ea667ad79aa28409f034b1fd6da7304e1844750d | make:libretro          | sameboy_libretro_tvos.dylib.zip
-mgba_libretro             | https://github.com/libretro/mgba                    | 0756cfb071bf1031b60777cfa02efa360a015c32 | make:.                 | mgba_libretro.dylib.zip
-swanstation_libretro      | https://github.com/libretro/swanstation             | c79458aa0b1ec2b19705e4d1f2a9971db9b2590e | cmake                  | swanstation_libretro.dylib.zip
+sameboy_libretro          | https://github.com/LIJI32/SameBoy                   | ea667ad79aa28409f034b1fd6da7304e1844750d | make:. libretro | sameboy_libretro_tvos.dylib.zip
+mgba_libretro             | https://github.com/libretro/mgba                    | 0756cfb071bf1031b60777cfa02efa360a015c32 | cmake:-DBUILD_LIBRETRO=ON -DLIBMGBA_ONLY=OFF -DSKIP_LIBRARY=ON -DBUILD_SHARED=OFF -DBUILD_STATIC=OFF -DBUILD_QT=OFF -DBUILD_SDL=OFF -DBUILD_GL=OFF -DBUILD_GLES2=OFF -DBUILD_GLES3=OFF -DUSE_EPOXY=OFF -DUSE_FFMPEG=OFF -DUSE_SQLITE3=OFF -DUSE_ELF=OFF -DUSE_LUA=OFF -DUSE_JSON_C=OFF -DUSE_FREETYPE=OFF -DUSE_DISCORD_RPC=OFF -DUSE_LIBZIP=OFF -DUSE_MINIZIP=OFF -DUSE_EDITLINE=OFF -DENABLE_SCRIPTING=OFF -DENABLE_GDB_STUB=OFF -DUSE_PNG=OFF -DUSE_ZLIB=OFF -DUSE_LZMA=OFF | mgba_libretro.dylib.zip
+swanstation_libretro      | https://github.com/libretro/swanstation             | c79458aa0b1ec2b19705e4d1f2a9971db9b2590e | cmake | swanstation_libretro.dylib.zip
 mednafen_psx_hw_libretro  | https://github.com/libretro/beetle-psx-libretro     | 998112473c8b3b4ba9eef4298e3e10c7833db642 | make:. HAVE_HW=1       | mednafen_psx_hw_libretro_tvos.dylib.zip
 pcsx_rearmed_libretro     | https://github.com/libretro/pcsx_rearmed            | e18c57469424764a191275868fa292da5899cb42 | make:. -f Makefile.libretro | pcsx_rearmed_libretro_tvos.dylib.zip
 mupen64plus_next_libretro | https://github.com/libretro/mupen64plus-libretro-nx | 8623e490a8773fcb6c10f424cebbdb0ac44e88ea | make:.                 | mupen64plus_next_libretro_tvos.dylib.zip

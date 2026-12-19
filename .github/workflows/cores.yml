@@ -1,8 +1,8 @@
 name: Cores from source
 
-# Started by hand. Builds each emulator core at the commit pinned in Cores/cores.lock, for Apple TV and for the
-# simulator, one job per core so they run side by side. Each job uploads its framework as an artifact. This is
-# how release builds are meant to get their cores; v0.1.0 still uses the libretro buildbot (fetch-cores.sh).
+# Started by hand. Builds each emulator core for Apple TV at the commit pinned in Cores/cores.lock, one job per
+# core so they run side by side. Each job uploads its framework as an artifact. This is
+# how release builds are meant to get their cores; until every core builds here, the app uses the buildbot's.
 on:
   workflow_dispatch:
     inputs:
@@ -16,25 +16,24 @@ permissions:
 
 jobs:
   build:
-    name: ${{ matrix.core }} (${{ matrix.sdk }})
+    name: ${{ matrix.core }}
     runs-on: xcode-27
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        core: [mesen_libretro, bsnes_libretro, sameboy_libretro, mgba_libretro, mednafen_psx_hw_libretro, pcsx_rearmed_libretro, mupen64plus_next_libretro]
-        sdk: [appletvos, appletvsimulator]
+        core: [mesen_libretro, bsnes_libretro, sameboy_libretro, mgba_libretro, swanstation_libretro, mednafen_psx_hw_libretro, pcsx_rearmed_libretro, mupen64plus_next_libretro]
     steps:
       - uses: actions/checkout@v5
+      - name: Tools
+        if: inputs.cores == '' || contains(inputs.cores, matrix.core)
+        run: brew install rgbds cmake || true
       - name: Build
         if: inputs.cores == '' || contains(inputs.cores, matrix.core)
-        run: |
-          flag=""
-          if [ "${{ matrix.sdk }}" = "appletvsimulator" ]; then flag="--simulator"; fi
-          scripts/build-cores.sh $flag ${{ matrix.core }}
+        run: scripts/build-cores.sh ${{ matrix.core }}
       - uses: actions/upload-artifact@v4
         if: inputs.cores == '' || contains(inputs.cores, matrix.core)
         with:
-          name: core-${{ matrix.core }}-${{ matrix.sdk }}
-          path: Cores/build/${{ matrix.sdk }}/*.framework
+          name: core-${{ matrix.core }}
+          path: Cores/build/appletvos/*.framework
           if-no-files-found: error
