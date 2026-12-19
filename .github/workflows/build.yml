@@ -1,0 +1,124 @@
+name: Build and release
+
+# CI runs for releases and by hand, never for ordinary pushes or pull requests. A release is a push to main that
+# changes VERSION or CHANGELOG.md while VERSION has no tag yet. Run it by hand (Actions, Build and release,
+# Run workflow) to check a build in between.
+on:
+  push:
+    branches: [main]
+    paths: ['VERSION', 'CHANGELOG.md']
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Never cancel a run on main: a later push there must not cut a release short.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      release: ${{ steps.v.outputs.release }}
+      build: ${{ steps.v.outputs.build }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="$(tr -d '[:space:]' < VERSION)"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          release=false
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$v" >/dev/null 2>&1; then release=true; fi
+          fi
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          build=$release
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then build=true; fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "Version $v, release: $release"
+          if [ "$release" = true ] && ! grep -q "^## v$v " CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no '## v$v' section."; exit 1
+          fi
+
+  # The share, save, library and core-host code, tested on Linux against a real Samba server and real cores.
+  check:
+    name: Tests (Samba and cores)
+    needs: version
+    if: needs.version.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    container:
+      image: swift:6.1-noble
+      options: --privileged
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends samba smbclient curl unzip ca-certificates >/dev/null
+      - name: Emulator cores for Linux
+        run: |
+          mkdir -p /tmp/cores && cd /tmp/cores
+          for c in mesen sameboy mgba bsnes; do
+            curl -fsSL --retry 3 -o "$c.zip" "https://buildbot.libretro.com/nightly/linux/x86_64/latest/${c}_libretro.so.zip" && unzip -q -o "$c.zip" || echo "::warning::no Linux build of $c"
+          done
+          ls -la
+      - name: Test
+        run: |
+          eval "$(scripts/samba-test-server.sh start)"
+          export LIBRETRO_CORES_DIR=/tmp/cores
+          cd Packages/RetroKit
+          swift test 2>&1 | tee /tmp/test.log | grep -E "error:|failed|Executed|skipped" || true
+          grep -q "Executed .* tests, with 0 failures" /tmp/test.log
+          if grep -q "error: Exited with" /tmp/test.log; then exit 1; fi
+      - name: Why it failed
+        if: failure()
+        run: |
+          grep -E "error:|failed" -B2 -A6 /tmp/test.log | head -150 || true
+          tail -30 /tmp/snowday-samba/log/log.smbd 2>/dev/null || true
+
+  tvos:
+    name: Apple TV app
+    needs: [check, version]
+    if: needs.version.outputs.build == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tvos.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      testflight: ${{ needs.version.outputs.release == 'true' }}
+    secrets: inherit
+
+  release:
+    name: GitHub release
+    needs: [version, tvos]
+    if: needs.version.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: SnowDay-*
+          path: dist-release
+          merge-multiple: true
+      - name: Create tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          ipa="dist-release/SnowDay-$V-tvos-unsigned.ipa"
+          ls -la dist-release
+          [ -f "$ipa" ] || { echo "::error::Missing $ipa"; exit 1; }
+          awk -v h="## v$V " 'index($0, h) == 1 { on = 1; next } on && /^## v/ { exit } on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || { echo "::error::Empty changelog section for v$V"; exit 1; }
+          gh release create "v$V" "$ipa" --target "$GITHUB_SHA" --title "v$V" --notes-file notes.md
+          gh release view "v$V" --json tagName,assets --jq '.tagName, (.assets[].name)'

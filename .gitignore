@@ -1,0 +1,14 @@
+.DS_Store
+.build/
+build/
+build-sim/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+App/Info.plist
+Cores/build/
+Payload/
+*.ipa
+*.log
+__pycache__/

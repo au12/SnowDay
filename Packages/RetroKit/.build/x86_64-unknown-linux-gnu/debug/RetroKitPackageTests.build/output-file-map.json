@@ -1,0 +1,11 @@
+{
+  "": {
+    "swift-dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitPackageTests.build/master.swiftdeps"
+  },
+  "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitPackageTests.derived/runner.swift": {
+    "dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitPackageTests.build/runner.d",
+    "object": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitPackageTests.build/runner.swift.o",
+    "swiftmodule": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitPackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitPackageTests.build/runner.swiftdeps"
+  }
+}

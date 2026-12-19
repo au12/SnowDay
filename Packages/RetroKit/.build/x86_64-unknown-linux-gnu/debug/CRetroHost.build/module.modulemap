@@ -1,0 +1,4 @@
+module CRetroHost {
+    umbrella "/home/claude/snowday/Packages/RetroKit/Sources/CRetroHost/include"
+    export *
+}

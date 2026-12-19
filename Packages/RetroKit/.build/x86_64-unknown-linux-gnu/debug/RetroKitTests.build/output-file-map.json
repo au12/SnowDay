@@ -1,0 +1,41 @@
+{
+  "": {
+    "swift-dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/master.swiftdeps"
+  },
+  "/home/claude/snowday/Packages/RetroKit/Tests/RetroKitTests/CoreHostTests.swift": {
+    "dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/CoreHostTests.d",
+    "object": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/CoreHostTests.swift.o",
+    "swiftmodule": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/CoreHostTests~partial.swiftmodule",
+    "swift-dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/CoreHostTests.swiftdeps"
+  },
+  "/home/claude/snowday/Packages/RetroKit/Tests/RetroKitTests/LibraryTests.swift": {
+    "dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/LibraryTests.d",
+    "object": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/LibraryTests.swift.o",
+    "swiftmodule": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/LibraryTests~partial.swiftmodule",
+    "swift-dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/LibraryTests.swiftdeps"
+  },
+  "/home/claude/snowday/Packages/RetroKit/Tests/RetroKitTests/SMBIntegrationTests.swift": {
+    "dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/SMBIntegrationTests.d",
+    "object": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/SMBIntegrationTests.swift.o",
+    "swiftmodule": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/SMBIntegrationTests~partial.swiftmodule",
+    "swift-dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/SMBIntegrationTests.swiftdeps"
+  },
+  "/home/claude/snowday/Packages/RetroKit/Tests/RetroKitTests/SaveVaultTests.swift": {
+    "dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/SaveVaultTests.d",
+    "object": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/SaveVaultTests.swift.o",
+    "swiftmodule": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/SaveVaultTests~partial.swiftmodule",
+    "swift-dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/SaveVaultTests.swiftdeps"
+  },
+  "/home/claude/snowday/Packages/RetroKit/Tests/RetroKitTests/ShareTests.swift": {
+    "dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/ShareTests.d",
+    "object": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/ShareTests.swift.o",
+    "swiftmodule": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/ShareTests~partial.swiftmodule",
+    "swift-dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/ShareTests.swiftdeps"
+  },
+  "/home/claude/snowday/Packages/RetroKit/Tests/RetroKitTests/Support.swift": {
+    "dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/Support.d",
+    "object": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/Support.swift.o",
+    "swiftmodule": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/Support~partial.swiftmodule",
+    "swift-dependencies": "/home/claude/snowday/Packages/RetroKit/.build/x86_64-unknown-linux-gnu/debug/RetroKitTests.build/Support.swiftdeps"
+  }
+}

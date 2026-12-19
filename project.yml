@@ -1,0 +1,72 @@
+name: SnowDay
+options:
+  bundleIdPrefix: com.au12
+  deploymentTarget:
+    tvOS: "17.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"          # CI passes the real one from VERSION
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    CLANG_CXX_LANGUAGE_STANDARD: "gnu++23"
+    GCC_C_LANGUAGE_STANDARD: "gnu11"
+    DEAD_CODE_STRIPPING: "YES"
+packages:
+  RetroKit:
+    path: Packages/RetroKit
+targets:
+  SnowDay:
+    type: application
+    platform: tvOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+    dependencies:
+      - package: RetroKit
+        product: RetroKit
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Snow Day
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UIRequiredDeviceCapabilities: [arm64]
+        UIAppFonts: [PressStart2P-Regular.ttf]
+        NSLocalNetworkUsageDescription: Snow Day finds your file server on your home network and plays your games from it.
+        NSBonjourServices: [_smb._tcp]
+        GCSupportsControllerUserInteraction: true
+        GCSupportedGameControllers:
+          - ProfileName: ExtendedGamepad
+          - ProfileName: MicroGamepad
+        SnowDayRepository: https://github.com/au12/SnowDay
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.au12.snowday
+        PRODUCT_NAME: SnowDay
+        ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"
+        TARGETED_DEVICE_FAMILY: "3"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+        SWIFT_OBJC_BRIDGING_HEADER: App/Sources/Bridge/SnowDay-Bridging-Header.h
+        OTHER_LDFLAGS: "$(inherited) -framework OpenGLES"
+        GCC_PREPROCESSOR_DEFINITIONS: "$(inherited) GLES_SILENCE_DEPRECATION=1"
+        OTHER_SWIFT_FLAGS: "$(inherited) $(SNOWDAY_SWIFT_FLAGS)"
+    postBuildScripts:
+      # The emulator cores are not linked. Each is its own framework, copied in here and loaded one at a time.
+      - name: Embed emulator cores
+        basedOnDependencyAnalysis: false
+        script: |
+          "$SRCROOT/scripts/embed-cores.sh"
+schemes:
+  SnowDay:
+    build:
+      targets:
+        SnowDay: all
+    run:
+      config: Debug
+    archive:
+      config: Release
