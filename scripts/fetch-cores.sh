@@ -12,12 +12,13 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$OUT"
 wanted="$*"
+trim() { printf '%s' "$1" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
 joined=""
 count=0
 while IFS='|' read -r name repo commit build file; do
-  name="$(echo "$name" | xargs)"; file="$(echo "$file" | xargs)"; repo="$(echo "$repo" | xargs)"
-  [ -z "$name" ] && continue
   case "$name" in \#*) continue ;; esac
+  name="$(trim "$name")"; file="$(trim "$file")"; repo="$(trim "$repo")"
+  [ -z "$name" ] && continue
   if [ -n "$wanted" ]; then
     keep=0; for w in $wanted; do if [ "$w" = "$name" ]; then keep=1; fi; done
     [ $keep -eq 1 ] || continue
