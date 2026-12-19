@@ -1,0 +1,52 @@
+name: App screenshots
+
+# Started by hand. Builds one emulator from source for the tvOS simulator, launches the app against a pretend
+# share, plays Snow Day's own test program, and pushes the pictures, the app's log and the speed report to the
+# app-screens branch (a chat can't download run artifacts). The simulator is not an Apple TV: see docs/testing.md.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: screens-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  screens:
+    name: Simulator run
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Mesen for the simulator, from source
+        run: scripts/build-cores.sh --simulator mesen_libretro
+
+      - name: Build the app
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          set -o pipefail
+          xcodebuild -project SnowDay.xcodeproj -scheme SnowDay -configuration Debug \
+            -destination 'generic/platform=tvOS Simulator' -derivedDataPath build-sim \
+            CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            build 2>&1 | tee sim.log | grep -E "^/.*: error:|Embedded [0-9]+ emulator|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" sim.log
+
+      - name: Run it in the simulator
+        run: scripts/simulator-run.sh build-sim/Build/Products/Debug-appletvsimulator/SnowDay.app shots
+
+      - name: Push to the app-screens branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shots
+          echo "Simulator run of ${GITHUB_SHA} on $(date -u +%Y-%m-%dT%H:%MZ). Not an Apple TV." > README.md
+          git init -q -b app-screens
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Simulator run of ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" app-screens

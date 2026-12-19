@@ -45,11 +45,53 @@ final class AppModel: ObservableObject {
         let removed = sessions.cleanUpAtLaunch(policy: settings.keep)
         log("Launch. Removed \(removed) leftover session folder(s).")
         Task { for await status in await vault.updates() { self.saveStatus = status } }
+        #if targetEnvironment(simulator)
+        if let folder = UserDefaults.standard.string(forKey: "SnowDayDemo") { await startDemo(URL(fileURLWithPath: folder)); return }
+        #endif
         if let cached = try? Data(contentsOf: localIndex), let lib = try? Library.decode(cached) { library = lib }
         guard settings.games != nil else { stage = .setup; return }
         stage = .home
         await connect()
     }
+
+    #if targetEnvironment(simulator)
+    /// Simulator only, for CI: a folder on the Mac stands in for the share, so the app can be launched, looked at
+    /// and made to play the test program with nobody at the controls. None of this is in an Apple TV build.
+    ///   -SnowDayDemo <folder>  -SnowDayScreen setup|console|search|settings|pause  -SnowDayPlay <file name>
+    private func startDemo(_ folder: URL) async {
+        let defaults = UserDefaults.standard
+        let screen = defaults.string(forKey: "SnowDayScreen") ?? ""
+        log("Demo share at \(folder.path), screen '\(screen)'.")
+        if screen == "setup" { stage = .setup; return }
+        let share = LocalShareClient(root: folder)
+        games = share
+        saves = share
+        shareOnline = true
+        await vault.attach(share)
+        library = Library()
+        await rescan()
+        // Pretend a few were played, so Continue and Recent have something to show.
+        for (index, game) in library.games.sorted(by: { $0.title < $1.title }).prefix(5).enumerated() {
+            library.markPlayed(game.id, at: Date().addingTimeInterval(Double(-3600 * (index + 1))), seconds: Double(600 * (index + 1)))
+        }
+        stage = .home
+        guard let name = defaults.string(forKey: "SnowDayPlay"), let game = library.games.first(where: { $0.path.hasSuffix(name) }) else { return }
+        play(game, fresh: true)
+        let seconds = defaults.double(forKey: "SnowDayQuitAfter")
+        Task {
+            for _ in 0..<100 where playing == nil { try? await Task.sleep(nanoseconds: 100_000_000) }
+            guard let runner = playing else { log("Demo: the game never started."); await flushLog(); return }
+            if screen == "pause" {
+                try? await Task.sleep(nanoseconds: 4_000_000_000)
+                runner.setPaused(true)
+            } else if seconds > 0 {
+                try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+                log("Demo: quitting after \(Int(seconds)) seconds. Last readout: \(runner.readout)")
+                runner.quit()
+            }
+        }
+    }
+    #endif
 
     private var localIndex: URL {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("library.json")

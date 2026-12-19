@@ -3,6 +3,7 @@
 #   make-framework.sh <dylib> <name> <output folder>
 set -euo pipefail
 dylib="$1"; name="$2"; out="$3"
+platform=AppleTVOS; case "$out" in *appletvsimulator*) platform=AppleTVSimulator ;; esac
 fw="$out/$name.framework"
 rm -rf "$fw"; mkdir -p "$fw"
 cp "$dylib" "$fw/$name"
@@ -20,7 +21,7 @@ cat > "$fw/Info.plist" <<PLIST
   <key>CFBundlePackageType</key><string>FMWK</string>
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>CFBundleVersion</key><string>1</string>
-  <key>CFBundleSupportedPlatforms</key><array><string>AppleTVOS</string></array>
+  <key>CFBundleSupportedPlatforms</key><array><string>$platform</string></array>
   <key>MinimumOSVersion</key><string>17.0</string>
   <key>UIDeviceFamily</key><array><integer>3</integer></array>
 </dict></plist>

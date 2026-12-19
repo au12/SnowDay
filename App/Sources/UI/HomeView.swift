@@ -51,7 +51,18 @@ struct HomeView: View {
             }
         }
         .onReceive(Timer.publish(every: 2, on: .main, in: .common).autoconnect()) { _ in padCount = ControllerHub.shared.count }
-        .onAppear { padCount = ControllerHub.shared.count }
+        .onAppear {
+            padCount = ControllerHub.shared.count
+            #if targetEnvironment(simulator)
+            // CI opens a screen directly to take its picture.
+            switch UserDefaults.standard.string(forKey: "SnowDayScreen") {
+            case "console": path = [.console(model.library.consolesWithGames.first ?? .nes)]
+            case "search": path = [.search]
+            case "settings": path = [.settings]
+            default: break
+            }
+            #endif
+        }
     }
 
     private var startSpot: Spot? {
