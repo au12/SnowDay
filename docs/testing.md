@@ -26,7 +26,13 @@ What it has shown so far:
 - The home, console, search, settings and setup screens draw. Pictures are on `app-screens`.
 - Mesen loads and runs the test program inside the app, the picture is drawn through Metal behind the pause menu,
   and the game's battery save lands in `Snow Day/saves/nes/…/battery.srm` on the share.
-- It found one real bug: the Metal shader didn't compile, so no game could draw. Fixed.
+- **Over a real SMB server.** The run starts Homebrew's Samba on the Mac (`scripts/mac-samba.sh`) and points the
+  app at it, so AMSMB2 runs on tvOS exactly as it would at home: the app signs in, scans 14 games, plays one, and
+  its battery save, resume state, thumbnail, library index, log and speed report all land on the SMB share.
+- Run-ahead runs (one frame, in the pause test) without trouble.
+- Bugs it found, all fixed: the Metal shader didn't compile, so no game could draw; frames were paced by every
+  wake-up instead of every screen refresh (117% speed); the home screen kept animating under a game; one
+  unreadable folder stopped a whole scan; a password the Keychain refused was silently dropped.
 
 What it can't show: speed, heat, memory limits, sound you can hear, real controllers, the Siri Remote, a real SMB
 server, or anything about the A15. The simulator runs on a Mac with no real GPU.

@@ -5,17 +5,18 @@ earlier; "done" means seen working on hardware.
 
 ## Shipped
 
-Nothing has been confirmed on hardware yet. v0.1.0 is the first build to try.
+Nothing has been confirmed on hardware yet. v0.2.0 is the build to try.
 
 ## In progress
 
-### Phase 0: the speed test (v0.1.0)
+### Phase 0: the speed test (v0.1.0, v0.2.0)
 - [x] App lists the share, copies a game and runs it
 - [x] On-screen speed readout; report written to the share
 - [x] PlayStation cores (SwanStation, Beetle PSX HW, PCSX ReARMed), software renderers
 - [ ] Nintendo 64 with GLideN64: written, never run
 - [ ] Nintendo 64 with ParaLLEl-RDP: needs the Vulkan path (MoltenVK). Not built
-- [ ] GameCube through the iCube Dolphin build. Not built
+- [x] GameCube stand-in for the speed test (libretro's Dolphin build); never run
+- [ ] GameCube through the iCube Dolphin build: waits for the speed report, which decides whether GameCube ships
 - [ ] **Done when:** five minutes each of two N64, two PS1 and ten GameCube games, with the report on the share
 
 ### Phase 1: foundation

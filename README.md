@@ -5,7 +5,7 @@
 **Your own retro games on Apple TV, straight from a share on your home server.** Eight consoles, one clean
 home screen, and saves that live on the server so nothing is lost when tvOS clears the Apple TV.
 
-> **Status: v0.1.0, the speed test.** The share, save, library and emulator-host code is tested (see
+> **Status: v0.2.0, the speed test.** The share, save, library and emulator-host code is tested (see
 > [Testing](docs/testing.md)). The Apple TV app builds, and runs in the tvOS simulator, but **has not yet run on a real Apple TV**. Nothing below is
 > a promise until it has. See [what works today](#what-works-today).
 
@@ -71,21 +71,26 @@ record, and getting the build onto the Apple TV.
 | When I quit a game | Delete the local copy, or keep recent games up to 8, 16 or 32 GB |
 | Picture | Sharp pixels, CRT television, Handheld LCD or Smooth |
 | Speed readout | Shows speed, frame rate, memory and heat while playing |
-| PlayStation and Nintendo 64 emulator | Which emulator and renderer to use |
+| Controllers | Move any button, per console |
+| Run-ahead on 2D consoles | Off, 1 or 2 frames, to take out the game's own input lag |
+| PlayStation, Nintendo 64 and GameCube emulator | Which emulator and renderer to use |
 
 ## What works today
 
 | | Status |
 |---|---|
-| SMB client, parallel copy, reconnecting | Tested against a real Samba server |
+| SMB client, parallel copy, reconnecting | Tested against a real Samba server on Linux, and **from the app in the tvOS simulator**: scan, play and save over SMB |
 | Saves: backup, versions, offline queue, conflicts, wiped device | Tested, including over real SMB |
 | Library scan, console detection, search | Tested |
 | Emulator host (libretro) | Tested on Linux with a hand-written NES program on the real Mesen core |
-| Apple TV app, Metal picture, sound, controllers, menus | Builds for Apple TV in CI. Runs in the tvOS simulator: screens draw, Mesen plays the test program, saves reach the share. **Never run on an Apple TV** |
+| Apple TV app, Metal picture, sound, controllers, menus | Builds for Apple TV in CI. Runs in the tvOS simulator: every screen draws, Mesen plays the test program at full speed, saves reach the share. **Never run on an Apple TV** |
+| Emulator cores | All eight built from source at pinned commits for Apple TV. Only Mesen has run (simulator and Linux) |
 | Nintendo 64 and PlayStation hardware rendering (OpenGL ES) | Written, **never run** |
 | ParaLLEl-RDP and other Vulkan renderers | Not built yet |
 | GameCube | A stand-in for the speed test only (libretro's Dolphin), **never run**. The real engine, iCube's Dolphin, isn't wired up yet |
-| Box art, 7z, run-ahead, cheats, RetroAchievements, Top Shelf | Not built yet; see the [roadmap](ROADMAP.md) |
+| Box art, 7z, button remapping, cheats | Built. The logic is tested on Linux (cheats against the real Mesen core); the screens have been seen in the simulator |
+| Run-ahead | Built; has run in the simulator |
+| RetroAchievements, Top Shelf, profiles | Not built yet; see the [roadmap](ROADMAP.md) |
 
 ## Known limits
 

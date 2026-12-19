@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## v0.2.0 — 2026-12-19
+
+Everything the speed test needs, plus box art, 7z, button remapping, run-ahead and cheats. The emulators are now
+built from source, and the whole loop (scan, play, save) has run over a real SMB server in the tvOS simulator.
+Still not run on a real Apple TV.
 
 ### Fixed
 - **A folder the app can't read no longer stops the whole scan.** It is listed among the skipped files instead. Snow Day's own folder on the share (saves, BIOS files, art) is no longer scanned for games, so a BIOS file can't show up as a PlayStation disc.
