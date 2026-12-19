@@ -56,7 +56,7 @@ jobs:
           set -o pipefail
           xcodebuild -project SnowDay.xcodeproj -scheme SnowDay -configuration Debug \
             -destination 'generic/platform=tvOS Simulator' -derivedDataPath build-sim \
-            CODE_SIGNING_ALLOWED=NO MARKETING_VERSION="$APP_VERSION" \
+            CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=NO MARKETING_VERSION="$APP_VERSION" \
             build 2>&1 | tee sim.log | grep -E "error:|warning: unre|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" sim.log
 
@@ -72,7 +72,12 @@ jobs:
       - name: Show errors
         if: failure()
         run: |
-          for f in sim.log build.log; do [ -f "$f" ] && { echo "== $f"; grep -E "error:" -A4 "$f" | head -220; }; done || true
+          for f in sim.log build.log; do
+            if [ -f "$f" ]; then
+              echo "== $f"
+              grep -E "^/.*: error:|^error:|^ld: |Undefined symbols|^  \"_|referenced from|^xcodebuild: error" "$f" | sed -e "s|$PWD/||" | sort -u | head -400
+            fi
+          done || true
 
       - name: Package
         run: |

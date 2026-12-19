@@ -75,7 +75,7 @@ final class GLVideo {
         if depth {
             if depthBuffer == 0 { glGenRenderbuffers(1, &depthBuffer) }
             glBindRenderbuffer(GLenum(GL_RENDERBUFFER), depthBuffer)
-            glRenderbufferStorage(GLenum(GL_RENDERBUFFER), GLenum(stencil ? 0x88F0 : 0x81A6)   // GL_DEPTH24_STENCIL8 : GL_DEPTH_COMPONENT24, GLsizei(width), GLsizei(height))
+            glRenderbufferStorage(GLenum(GL_RENDERBUFFER), GLenum(stencil ? 0x88F0 : 0x81A6), GLsizei(width), GLsizei(height))   // GL_DEPTH24_STENCIL8 : GL_DEPTH_COMPONENT24
             glFramebufferRenderbuffer(GLenum(GL_FRAMEBUFFER), GLenum(GL_DEPTH_ATTACHMENT), GLenum(GL_RENDERBUFFER), depthBuffer)
             if stencil {
                 glFramebufferRenderbuffer(GLenum(GL_FRAMEBUFFER), GLenum(GL_STENCIL_ATTACHMENT), GLenum(GL_RENDERBUFFER), depthBuffer)
