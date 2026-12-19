@@ -49,7 +49,8 @@ The Dolphin adapter, memory cards, per-game settings. Only if the speed test say
 
 ### Phase 5: polish, in the order Adam chooses
 - [x] Run-ahead on the 2D consoles (compiled and run in the simulator only)
-Recent games in Top Shelf. Cheats. RetroAchievements. Profiles for family members.
+- [x] Cheats, per game, kept on the share (host side tested with Mesen on Linux; the page has only been compiled)
+Recent games in Top Shelf. RetroAchievements. Profiles for family members.
 Starting disc games while they copy.
 
 ## Deferred

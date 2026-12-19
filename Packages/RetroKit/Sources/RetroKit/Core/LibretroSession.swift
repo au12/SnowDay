@@ -261,6 +261,23 @@ public final class LibretroSession {
 
     public func reset() { rh_reset(core) }
 
+    /// True when the core reads cheat codes at all.
+    public var supportsCheats: Bool { core.map { rh_supports_cheats($0) } ?? false }
+
+    /// Hands the core every switched-on cheat, replacing whatever it had. Each code goes in whole; the core
+    /// decides what it understands (Game Genie, Action Replay, GameShark, raw address:value).
+    public func applyCheats(_ cheats: [Cheat]) {
+        guard let core else { return }
+        rh_cheats_clear(core)
+        var index: UInt32 = 0
+        for cheat in cheats where cheat.enabled {
+            let code = cheat.code.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !code.isEmpty else { continue }
+            _ = rh_cheat_set(core, index, true, code)
+            index += 1
+        }
+    }
+
     public func saveState() throws -> Data {
         guard let core else { throw CoreError.state("No game is running.") }
         let size = rh_state_size(core)

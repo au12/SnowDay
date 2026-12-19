@@ -7,6 +7,7 @@
 - **GameCube emulator choice** in Settings, next to PlayStation and Nintendo 64.
 - **Emulators built from source.** Every core in the app is now built from its source at the commit pinned in `Cores/cores.lock`, instead of taken from the libretro buildbot's nightly. Only the GameCube stand-in still comes from the buildbot.
 - **Run-ahead** on the NES, Super NES, Game Boy, Game Boy Color and Game Boy Advance: one or two frames, set for all games in Settings or for one game in its pause menu. It runs the game ahead and shows that picture, so a press shows up sooner. Off by default; it costs two or three times the work per frame.
+- **Cheats.** The pause menu has a Cheats page for any game whose emulator reads codes: type a Game Genie, Action Replay, GameShark or address:value code, name it, switch it on and off. Codes are kept with the game's saves on the share.
 - **7z archives** for cartridge games, unpacked in memory with the LZMA SDK's public-domain decoder. Disc games in 7z are still refused, with a note to use .chd or .rvz.
 - **Box art.** Found by the game's file name in libretro's thumbnail collection, kept on the Apple TV and copied to `Snow Day/art` on the share. Games without art keep a cover drawn from their name.
 

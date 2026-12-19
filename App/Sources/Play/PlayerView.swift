@@ -98,7 +98,7 @@ struct PauseMenu: View {
     @State private var thumbs: [Int: UIImage] = [:]
     @FocusState private var focused: Bool
 
-    enum Page { case main, save, load, options, discs }
+    enum Page { case main, save, load, options, discs, cheats }
 
     private var accent: Color { runner.game.console.color }
 
@@ -117,6 +117,7 @@ struct PauseMenu: View {
                     case .load: slotList(saving: false)
                     case .options: optionList
                     case .discs: discList
+                    case .cheats: CheatsPage(runner: runner, accent: accent) { page = .main }
                     }
                 }
                 .font(Theme.body(28, weight: .semibold))
@@ -164,6 +165,10 @@ struct PauseMenu: View {
         }
         if runner.diskCount > 1 { item("Change disc", "Disc \(runner.diskIndex + 1) of \(runner.diskCount)") { page = .discs } }
         if !runner.options.isEmpty { item("Options for this game") { page = .options } }
+        if runner.supportsCheats {
+            let on = runner.cheats.filter(\.enabled).count
+            item("Cheats", on == 0 ? (runner.cheats.isEmpty ? "None" : "All off") : "\(on) on") { page = .cheats }
+        }
         item("Restart the game") { runner.reset(); runner.setPaused(false) }
         item("Quit") { runner.quit() }
     }
@@ -226,5 +231,55 @@ struct PauseMenu: View {
         for slot in 1...GameRunner.slotCount where thumbs[slot] == nil {
             if let data = await runner.thumbnail(slot: slot), let image = UIImage(data: data) { thumbs[slot] = image }
         }
+    }
+}
+
+
+/// The pause menu's cheats page: switch codes on and off, add one, remove one.
+struct CheatsPage: View {
+    @ObservedObject var runner: GameRunner
+    let accent: Color
+    let back: () -> Void
+    @State private var name = ""
+    @State private var code = ""
+    @State private var removing = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                row("Back") { back() }
+                ForEach(runner.cheats) { cheat in
+                    row(cheat.name.isEmpty ? cheat.code : cheat.name, removing ? "Remove" : (cheat.enabled ? "On" : "Off")) {
+                        var list = runner.cheats
+                        if removing { list.removeAll { $0.id == cheat.id } } else if let i = list.firstIndex(where: { $0.id == cheat.id }) { list[i].enabled.toggle() }
+                        runner.setCheats(list)
+                    }
+                }
+                TextField("Name (optional)", text: $name).font(Theme.body(26)).frame(width: 640)
+                TextField("Code, such as SXIOPO or 7E0DBE:09", text: $code).font(Theme.body(26)).frame(width: 640)
+                    .textInputAutocapitalization(.characters).autocorrectionDisabled()
+                row("Add this code") {
+                    let tidy = Cheat.tidy(code)
+                    guard !tidy.isEmpty else { return }
+                    runner.setCheats(runner.cheats + [Cheat(name: name.trimmingCharacters(in: .whitespaces), code: tidy)])
+                    name = ""; code = ""
+                }
+                if !runner.cheats.isEmpty { row(removing ? "Done removing" : "Remove a code") { removing.toggle() } }
+                Text("Codes go to the emulator as typed: Game Genie, Action Replay, GameShark or address:value, whichever it reads. A wrong code can make a game misbehave; switch it off or restart the game.")
+                    .font(Theme.body(20)).foregroundStyle(Theme.dim).frame(width: 640, alignment: .leading)
+            }
+        }
+    }
+
+    private func row(_ title: String, _ value: String? = nil, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Text(title).lineLimit(1)
+                Spacer()
+                if let value { Text(value).fontWeight(.regular) }
+            }
+            .frame(width: 640)
+        }
+        .buttonStyle(FlatButtonStyle(accent: accent))
     }
 }

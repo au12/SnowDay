@@ -77,6 +77,10 @@ void rh_av_info(const rh_core *core, struct retro_system_av_info *out);
 void rh_set_controller(rh_core *core, unsigned port, unsigned device);
 void rh_run(rh_core *core);
 void rh_reset(rh_core *core);
+/// Cheats go to the core's own cheat support (Game Genie, Action Replay, GameShark codes, whatever it reads).
+void rh_cheats_clear(rh_core *core);
+bool rh_cheat_set(rh_core *core, unsigned index, bool enabled, const char *code);
+bool rh_supports_cheats(rh_core *core);
 
 // Tell the core whether this frame's picture and sound will be used. Run-ahead and fast-forward turn them off.
 void rh_set_output(rh_core *core, bool video, bool audio, bool fast_forward);

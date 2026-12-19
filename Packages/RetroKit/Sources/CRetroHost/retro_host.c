@@ -46,6 +46,8 @@ struct rh_core {
     void (*retro_unload_game)(void);
     void *(*retro_get_memory_data)(unsigned);
     size_t (*retro_get_memory_size)(unsigned);
+    void (*retro_cheat_reset)(void);
+    void (*retro_cheat_set)(unsigned, bool, const char *);
 
     struct retro_system_info info;
     struct retro_system_av_info av;
@@ -594,6 +596,9 @@ rh_core *rh_open(const char *library_path, const rh_callbacks *callbacks, const 
     RH_SYMBOL(retro_reset); RH_SYMBOL(retro_run); RH_SYMBOL(retro_serialize_size); RH_SYMBOL(retro_serialize);
     RH_SYMBOL(retro_unserialize); RH_SYMBOL(retro_load_game); RH_SYMBOL(retro_unload_game);
     RH_SYMBOL(retro_get_memory_data); RH_SYMBOL(retro_get_memory_size);
+    // Optional: a core without cheats simply doesn't get any.
+    *(void **)&c->retro_cheat_reset = dlsym(c->handle, "retro_cheat_reset");
+    *(void **)&c->retro_cheat_set = dlsym(c->handle, "retro_cheat_set");
     if (c->retro_api_version() != RETRO_API_VERSION) {
         snprintf(error, error_size, "The core speaks a different libretro version.");
         rh_close(c);
@@ -723,6 +728,16 @@ void rh_set_controller(rh_core *c, unsigned port, unsigned device) {
 
 void rh_run(rh_core *c) { if (c && c->loaded) c->retro_run(); }
 void rh_reset(rh_core *c) { if (c && c->loaded) c->retro_reset(); }
+
+void rh_cheats_clear(rh_core *c) { if (c && c->loaded && c->retro_cheat_reset) c->retro_cheat_reset(); }
+
+bool rh_cheat_set(rh_core *c, unsigned index, bool enabled, const char *code) {
+    if (!c || !c->loaded || !c->retro_cheat_set) return false;
+    c->retro_cheat_set(index, enabled, code);
+    return true;
+}
+
+bool rh_supports_cheats(rh_core *c) { return c && c->retro_cheat_set != NULL; }
 
 void rh_set_output(rh_core *c, bool video, bool audio, bool fast_forward) {
     if (!c) return;

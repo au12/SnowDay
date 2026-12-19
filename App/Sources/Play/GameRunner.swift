@@ -41,6 +41,8 @@ final class GameRunner: ObservableObject, Identifiable {
     @Published var finished = false
     /// Frames run ahead and thrown away each frame, to take the game's own input lag out (2D consoles only).
     @Published var runAhead = 0
+    @Published var cheats: [Cheat] = []
+    @Published var supportsCheats = false
 
     // Emulation thread state.
     private var thread: Thread?
@@ -104,6 +106,7 @@ final class GameRunner: ObservableObject, Identifiable {
     private var saveFolder: String { game.saveFolder }
     private var batteryKey: SaveKey { SaveKey(folder: saveFolder, name: "battery.srm") }
     private func stateKey(_ slot: Int) -> SaveKey { SaveKey(folder: saveFolder, name: slot == 0 ? "auto.state" : "slot\(slot).state") }
+    private var cheatKey: SaveKey { SaveKey(folder: saveFolder, name: Cheat.fileName) }
     private func thumbKey(_ slot: Int) -> SaveKey { SaveKey(folder: saveFolder, name: slot == 0 ? "auto.png" : "slot\(slot).png") }
 
     // MARK: Starting and stopping (main thread)
@@ -168,6 +171,15 @@ final class GameRunner: ObservableObject, Identifiable {
     }
 
     func reset() { perform { $0.session?.reset() } }
+
+    /// Replaces the game's cheats: kept with its saves on the share, and handed to the core before the next frame.
+    @MainActor
+    func setCheats(_ list: [Cheat]) {
+        cheats = list
+        let vault = self.vault, key = cheatKey
+        Task { await vault.record(key, data: Cheat.encode(list)) }
+        perform { $0.session?.applyCheats(list) }
+    }
 
     /// Off, one frame, two frames, then off again.
     @MainActor
@@ -392,6 +404,8 @@ final class GameRunner: ObservableObject, Identifiable {
         let batteryKey = self.batteryKey
         let autoKey = stateKey(0)
         let battery = Ref<Data?>(nil)
+        let cheatRef = Ref<Data?>(nil)
+        let cheatKey = self.cheatKey
         let autoStateRef = Ref<Data?>(nil)
         let blocked = Ref<String?>(nil)
         let wait = DispatchSemaphore(value: 0)
@@ -399,6 +413,7 @@ final class GameRunner: ObservableObject, Identifiable {
         Task {
             do {
                 battery.value = try await vault.restore(batteryKey)?.data
+                cheatRef.value = try? await vault.restore(cheatKey)?.data
                 if wantResume { autoStateRef.value = try await vault.restore(autoKey)?.data }
             } catch {
                 blocked.value = "The server is away, so your save for this game can't be loaded. Try again when it's back, so nothing gets overwritten."
@@ -416,10 +431,15 @@ final class GameRunner: ObservableObject, Identifiable {
             session.run(video: false, audio: false)
             if (try? session.loadState(autoState)) != nil { log("Resumed from the last state.") }
         }
+        let cheatList = cheatRef.value.map(Cheat.decode) ?? []
+        let canCheat = session.supportsCheats
+        if canCheat, !cheatList.isEmpty { session.applyCheats(cheatList) }
         let optionList = session.options
         let disks = session.diskCount
         DispatchQueue.main.async {
             self.options = optionList
+            self.cheats = cheatList
+            self.supportsCheats = canCheat
             self.diskCount = disks
         }
         output.start(queue: session.audio)
