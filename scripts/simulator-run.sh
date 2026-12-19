@@ -10,7 +10,12 @@ app="$1"; out="$2"
 ID=com.au12.snowday
 mkdir -p "$out"; out="$(cd "$out" && pwd)"
 # macOS has no timeout command. Nothing here may wait forever: a hung simulator would hide the whole log.
-t() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+# The command runs in its own process group and the whole group is killed at the limit, so a child that
+# outlives its parent can't keep a pipe open.
+t() {
+  perl -e 'my $s = shift; my $p = fork; if (!$p) { setpgrp(0, 0); exec @ARGV; exit 127 }
+           $SIG{ALRM} = sub { kill "KILL", -$p; exit 124 }; alarm $s; waitpid($p, 0); exit($? >> 8)' "$@"
+}
 say() { echo "[$(date +%H:%M:%S)] $*"; }
 demo="$(mktemp -d)/share"
 "$ROOT/scripts/make-demo-share.sh" "$demo" > /dev/null
@@ -41,9 +46,10 @@ launch() {
   t 30 xcrun simctl terminate "$udid" $ID > /dev/null 2>&1
   sleep 1
   say "Launching for $1"
-  t 60 xcrun simctl launch "$udid" $ID -SnowDayDemo "$demo" "${@:2}" 2>&1 | tail -1 || echo "::warning::launch failed for $1"
+  t 60 xcrun simctl launch "$udid" $ID -SnowDayDemo "$demo" "${@:2}" > "$out/launch.txt" 2>&1 || echo "::warning::launch failed for $1"
+  cat "$out/launch.txt"; rm -f "$out/launch.txt"
 }
-alive() { t 30 xcrun simctl spawn "$udid" launchctl list 2>/dev/null | grep -q "$ID" && echo yes || echo NO; }
+alive() { t 30 xcrun simctl spawn "$udid" launchctl list > "$out/alive.txt" 2>/dev/null; grep -q "$ID" "$out/alive.txt" && echo yes || echo NO; rm -f "$out/alive.txt"; }
 
 launch 01-home;                              sleep 9;  picture 01-home;     echo "home: running $(alive)"
 launch 02-console -SnowDayScreen console;    sleep 8;  picture 02-console;  echo "console: running $(alive)"
@@ -51,13 +57,15 @@ launch 03-search -SnowDayScreen search;      sleep 8;  picture 03-search;   echo
 launch 04-settings -SnowDayScreen settings;  sleep 8;  picture 04-settings; echo "settings: running $(alive)"
 launch 05-setup -SnowDayScreen setup;        sleep 8;  picture 05-setup;    echo "setup: running $(alive)"
 launch 06-playing -SnowDayPlay "Snowball Fight.nes" -SnowDayQuitAfter 28
-sleep 12; picture 06-playing; echo "playing: running $(alive)"
-sleep 26; picture 07-after-quit; echo "after quit: running $(alive)"
+sleep 12; picture 06-playing; say "playing: running $(alive)"
+sleep 26; picture 07-after-quit; say "after quit: running $(alive)"
 launch 08-pause -SnowDayPlay "Sled Dog Derby.nes" -SnowDayScreen pause
-sleep 12; picture 08-pause; echo "pause: running $(alive)"
+sleep 12; picture 08-pause; say "pause: running $(alive)"
 t 30 xcrun simctl terminate "$udid" $ID > /dev/null 2>&1
 # The simulator's own record of what the app printed.
-t 90 xcrun simctl spawn "$udid" log show --last 6m --style compact --predicate 'process == "SnowDay"' 2>/dev/null | tail -400 > "$out/system-log.txt"
+say "Collecting the simulator's log"
+t 120 xcrun simctl spawn "$udid" log show --last 4m --style compact --predicate 'process == "SnowDay" AND senderImagePath ENDSWITH "Foundation"' > "$out/system-log-full.txt" 2>/dev/null
+tail -300 "$out/system-log-full.txt" | cut -c1-600 > "$out/system-log.txt"; rm -f "$out/system-log-full.txt"
 
 # What the app left on the pretend share: its log, the speed report, the saves.
 if [ -d "$demo/Snow Day" ]; then

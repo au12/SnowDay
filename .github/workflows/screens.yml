@@ -36,7 +36,7 @@ jobs:
           grep -q "BUILD SUCCEEDED" sim.log
 
       - name: Run it in the simulator
-        timeout-minutes: 20
+        timeout-minutes: 25
         run: scripts/simulator-run.sh build-sim/Build/Products/Debug-appletvsimulator/SnowDay.app shots
 
       - name: Push to the app-screens branch
