@@ -16,6 +16,9 @@ OUT="$ROOT/Cores/build/$SDK"
 WORK="${CORES_WORK:-$ROOT/Cores/build/src}"
 mkdir -p "$OUT" "$WORK"
 SDKPATH="$(xcrun --sdk "$SDK" --show-sdk-path)"
+# Makefiles that don't pass a minimum-version flag would otherwise get the SDK's own version (27.0), and the core
+# would refuse to load on older tvOS. clang reads this when no flag is given.
+export TVOS_DEPLOYMENT_TARGET=17.0
 JOBS="$(sysctl -n hw.ncpu 2>/dev/null || echo 4)"
 trim() { printf '%s' "$1" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
 built=""; failed=""; joined=""
