@@ -15,7 +15,9 @@ let package = Package(
     targets: [
         // The libretro host: plain C, so the same code runs the cores on tvOS, macOS and Linux.
         .target(name: "CRetroHost"),
-        .target(name: "RetroKit", dependencies: ["CRetroHost", .product(name: "AMSMB2", package: "AMSMB2")],
+        // The LZMA SDK's 7z decoder (public domain) and a small wrapper for archives held in memory.
+        .target(name: "CSevenZip", exclude: ["lzma/README.md"]),
+        .target(name: "RetroKit", dependencies: ["CRetroHost", "CSevenZip", .product(name: "AMSMB2", package: "AMSMB2")],
                 swiftSettings: [.swiftLanguageMode(.v5)]),
         .testTarget(name: "RetroKitTests", dependencies: ["RetroKit", "CRetroHost"],
                     swiftSettings: [.swiftLanguageMode(.v5)]),

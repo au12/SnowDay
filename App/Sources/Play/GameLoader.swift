@@ -73,7 +73,19 @@ struct GameLoader {
                     data = try zip.extract(entry)
                     name = SharePath.name(entry.name)
                 } else if SharePath.ext(game.path) == "7z" {
-                    throw Problem(message: "7z files aren't supported yet. Unpack \(name) on the share, or zip it instead.")
+                    progress("Unpacking", 1)
+                    let archive: SevenZipReader
+                    do { archive = try SevenZipReader(data) } catch {
+                        throw Problem(message: "\(name) couldn't be opened as a 7z archive. If it uses PPMd compression, repack it with LZMA2 or zip it.")
+                    }
+                    let wanted = game.console.romExtensions
+                    guard let entry = archive.firstEntry(withExtensions: wanted) else {
+                        throw Problem(message: "There's no \(game.console.name) game inside \(name).")
+                    }
+                    do { data = try archive.extract(entry) } catch {
+                        throw Problem(message: "\(name) couldn't be unpacked. The archive may be damaged, or use a compression Snow Day can't read (PPMd).")
+                    }
+                    name = SharePath.name(entry.name)
                 }
                 if core.id == "bsnes" {
                     // bsnes only reads a game from a file, so Super NES games get a small copy in the session folder.

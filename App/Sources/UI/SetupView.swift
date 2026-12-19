@@ -315,6 +315,7 @@ struct LicencesView: View {
                         Text("\(core.name) · \(core.license) · \(core.source)").font(Theme.body(24)).foregroundStyle(Theme.dim)
                     }
                     Text("AMSMB2 and libsmb2 · LGPL-2.1 · github.com/amosavian/AMSMB2").font(Theme.body(24)).foregroundStyle(Theme.dim)
+                    Text("LZMA SDK 7z decoder · public domain · Igor Pavlov, 7-zip.org").font(Theme.body(24)).foregroundStyle(Theme.dim)
                     Text("libretro API header · MIT · github.com/libretro/libretro-common").font(Theme.body(24)).foregroundStyle(Theme.dim)
                     Text("Box art · fetched on demand from libretro-thumbnails (github.com/libretro-thumbnails) and kept on your share · the art belongs to its publishers").font(Theme.body(24)).foregroundStyle(Theme.dim)
                     Text("Press Start 2P typeface · SIL Open Font License 1.1 · Cody \"CodeMan38\" Boisclair").font(Theme.body(24)).foregroundStyle(Theme.dim)

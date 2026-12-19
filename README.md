@@ -94,7 +94,7 @@ record, and getting the build onto the Apple TV.
   [docs/troubleshooting.md](docs/troubleshooting.md).
 - **PlayStation needs a BIOS file** from your own console, in `Snow Day/bios` on the share. The app says which
   file is missing and where it goes.
-- 7z archives aren't read yet. Zip is.
+- 7z archives work for cartridge games (LZMA and LZMA2), not for discs: use .chd or .rvz for those.
 
 ## Docs
 

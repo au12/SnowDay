@@ -20,6 +20,7 @@ Also included:
 | Piece | Licence | Notes |
 |---|---|---|
 | [AMSMB2](https://github.com/amosavian/AMSMB2) 4.0.3 with libsmb2 | LGPL-2.1 | Linked as a dynamic library, as the licence asks |
+| LZMA SDK 7z decoder (from 7-Zip 26.06) | Public domain | `Packages/RetroKit/Sources/CSevenZip/lzma` |
 | libretro API header | MIT | `Packages/RetroKit/Sources/CRetroHost/include/libretro.h` |
 | Press Start 2P | SIL Open Font License 1.1 | `App/Resources/Fonts` |
 

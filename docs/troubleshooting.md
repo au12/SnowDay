@@ -22,7 +22,8 @@ the file is there but "isn't the file the emulator expects", it is a different B
 ## An archive was skipped
 
 `.zip` and `.7z` files don't say which console they are for. Put them in a folder named after the console
-(`SNES`, `N64`, `Game Boy Advance`, and so on). 7z isn't read yet.
+(`SNES`, `N64`, `Game Boy Advance`, and so on). 7z works for cartridges; a 7z that uses PPMd compression
+won't open, so repack it with LZMA2 or as a zip.
 
 ## Sending a log
 
