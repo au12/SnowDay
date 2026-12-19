@@ -93,12 +93,12 @@ final class GameRunner: ObservableObject, Identifiable {
         let record = model.library.record(game.id)
         // Snow Day's own per-game choices live beside the core's options but never reach the core.
         self.savedOptions = record.options.filter { !$0.key.hasPrefix("snowday.") }
-        if game.console.supportsRewind {
-            let ahead = record.options[GameRunner.runAheadKey].flatMap(Int.init) ?? model.settings.runAhead
-            self.runAhead = min(max(ahead, 0), 2)
-            self.runAheadFlag = self.runAhead
-        }
         self.filter = record.filter.flatMap { PictureFilter(rawValue: $0) } ?? (game.console.isHandheld && model.settings.filter == .crt ? .lcd : model.settings.filter)
+        if game.console.supportsRewind {
+            let ahead = min(max(record.options[GameRunner.runAheadKey].flatMap(Int.init) ?? model.settings.runAhead, 0), 2)
+            self.runAhead = ahead
+            self.runAheadFlag = ahead
+        }
     }
 
     private var saveFolder: String { game.saveFolder }
