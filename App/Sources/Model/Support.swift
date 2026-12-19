@@ -21,19 +21,24 @@ enum AppInfo {
     static var system: String { "tvOS " + ProcessInfo.processInfo.operatingSystemVersionString }
 }
 
-/// The SMB password lives here and nowhere else.
+/// The SMB password lives here and nowhere else on disk.
 enum Keychain {
     private static let service = "com.au12.snowday.share"
+    /// For this run only, in case the Keychain refuses a write (an unsigned simulator build does). Never written out.
+    private static var session: [String: String] = [:]
+    private static let lock = NSLock()
 
     static func set(_ password: String?, account: String) {
         let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
                                     kSecAttrAccount as String: account]
         SecItemDelete(query as CFDictionary)
+        lock.withLock { session[account] = (password?.isEmpty ?? true) ? nil : password }
         guard let password, !password.isEmpty else { return }
         var add = query
         add[kSecValueData as String] = Data(password.utf8)
         add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
-        SecItemAdd(add as CFDictionary, nil)
+        let status = SecItemAdd(add as CFDictionary, nil)
+        if status != errSecSuccess { log("The Keychain didn't keep the password (status \(status)); it is remembered until Snow Day quits.") }
     }
 
     static func get(account: String) -> String? {
@@ -41,7 +46,9 @@ enum Keychain {
                                     kSecAttrAccount as String: account, kSecReturnData as String: true,
                                     kSecMatchLimit as String: kSecMatchLimitOne]
         var out: CFTypeRef?
-        guard SecItemCopyMatching(query as CFDictionary, &out) == errSecSuccess, let data = out as? Data else { return nil }
+        guard SecItemCopyMatching(query as CFDictionary, &out) == errSecSuccess, let data = out as? Data else {
+            return lock.withLock { session[account] }
+        }
         return String(data: data, encoding: .utf8)
     }
 }
