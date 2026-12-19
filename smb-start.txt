@@ -1,0 +1,18 @@
+tdbsam_open: Converting version 0.0 database to version 4.0.
+tdbsam_convert_backup: updated /tmp/snowday-mac-samba/private/passdb.tdb file.
+tdb(/tmp/snowday-mac-samba/state/winbindd_idmap.tdb): tdb_open_ex: could not open file /tmp/snowday-mac-samba/state/winbindd_idmap.tdb: No such file or directory
+TDBSAM converted successfully.
+Forcing Primary Group to 'Domain Users' for runner
+tdb(/tmp/snowday-mac-samba/state/account_policy.tdb): tdb_open_ex: could not open file /tmp/snowday-mac-samba/state/account_policy.tdb: No such file or directory
+Could not open tdb: No such file or directory
+account_policy_get: tdb_fetch_uint32_t failed for type 1 (min password length), returning 0
+account_policy_get: tdb_fetch_uint32_t failed for type 2 (password history), returning 0
+account_policy_get: tdb_fetch_uint32_t failed for type 3 (user must logon to change password), returning 0
+account_policy_get: tdb_fetch_uint32_t failed for type 4 (maximum password age), returning 0
+account_policy_get: tdb_fetch_uint32_t failed for type 5 (minimum password age), returning 0
+account_policy_get: tdb_fetch_uint32_t failed for type 6 (lockout duration), returning 0
+account_policy_get: tdb_fetch_uint32_t failed for type 7 (reset count minutes), returning 0
+account_policy_get: tdb_fetch_uint32_t failed for type 8 (bad lockout attempt), returning 0
+account_policy_get: tdb_fetch_uint32_t failed for type 9 (disconnect time), returning 0
+account_policy_get: tdb_fetch_uint32_t failed for type 10 (refuse machine password change), returning 0
+Forcing Primary Group to 'Domain Users' for runner

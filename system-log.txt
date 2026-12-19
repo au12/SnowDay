@@ -1,0 +1,53 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-19 05:54:45.830 A  SnowDay[10168:72a6] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-19 05:54:46.019 Df SnowDay[10168:72a6] (Foundation) 05:54:46.019 Launch. Removed 0 leftover session folder(s).
+2026-12-19 05:54:46.020 Df SnowDay[10168:72a6] (Foundation) 05:54:46.020 Demo share at /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.XL0ykeiEFV/share, screen ''.
+2026-12-19 05:54:46.028 Df SnowDay[10168:72a6] (Foundation) 05:54:46.028 The Keychain didn't keep the password (status -34018); it is remembered until Snow Day quits.
+2026-12-19 05:54:46.028 Df SnowDay[10168:72a6] (Foundation) 05:54:46.028 Demo: SMB server 127.0.0.1/games.
+2026-12-19 05:54:46.469 A  SnowDay[10168:72a6] (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-19 05:54:47.520 Df SnowDay[10168:72a6] (Foundation) 05:54:47.520 Scan: 14 files, 14 games, 0 skipped.
+2026-12-19 05:54:50.719 A  SnowDay[10168:72bd] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-19 05:54:50.720 A  SnowDay[10168:72bd] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-19 05:55:11.460 A  SnowDay[11357:7e4c] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-19 05:55:11.529 Df SnowDay[11357:7e4c] (Foundation) 05:55:11.528 Launch. Removed 0 leftover session folder(s).
+2026-12-19 05:55:11.529 Df SnowDay[11357:7e4c] (Foundation) 05:55:11.529 Demo share at /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.XL0ykeiEFV/share, screen ''.
+2026-12-19 05:55:11.532 Df SnowDay[11357:7e4c] (Foundation) 05:55:11.533 The Keychain didn't keep the password (status -34018); it is remembered until Snow Day quits.
+2026-12-19 05:55:11.532 Df SnowDay[11357:7e4c] (Foundation) 05:55:11.533 Demo: SMB server 127.0.0.1/games.
+2026-12-19 05:55:11.580 A  SnowDay[11357:7e4c] (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-19 05:55:13.247 E  SnowDay[11357:7e77] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x600000258a60> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-19 05:55:13.323 Df SnowDay[11357:7e77] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-19 05:55:13.326 A  SnowDay[11357:7e65] (ExtensionFoundation) discovering extensions
+2026-12-19 05:55:13.326 Df SnowDay[11357:7e65] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-19 05:55:13.330 A  SnowDay[11357:7e64] (ExtensionFoundation) discovering extensions
+2026-12-19 05:55:13.330 Df SnowDay[11357:7e64] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2026-12-19 05:55:13.332 A  SnowDay[11357:7e5f] (ExtensionFoundation) discovering extensions
+2026-12-19 05:55:13.335 Df SnowDay[11357:7e5f] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x6000039a9fb0> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP},
+    <EXConcreteExtension: 0x6000039aae50> {id = com.apple.ax.MauiTTSSupport.MauiAUSP},
+    <EXConcreteExtension: 0x6000039aaff0> {id = com.apple.texttospeech.SiriAUSP}
+)}
+2026-12-19 05:55:13.338 A  SnowDay[11357:7e60] (ExtensionFoundation) discovering extensions
+2026-12-19 05:55:13.338 Df SnowDay[11357:7e60] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-BinauralRenderer";
+}, extensionSet {(
+)}
+2026-12-19 05:55:13.479 Df SnowDay[11357:7e77] (Foundation) 05:55:13.479 [mesen]
+2026-12-19 05:55:13.479 Df SnowDay[11357:7e77] (Foundation) 05:55:13.479 [mesen] Loading rom: Mitten Quest.nes
+2026-12-19 05:55:13.479 Df SnowDay[11357:7e77] (Foundation) 05:55:13.479 [mesen] PRG CRC32: 0xCCE18F16
+2026-12-19 05:55:13.479 Df SnowDay[11357:7e77] (Foundation) 05:55:13.479 [mesen] PRG+CHR CRC32: 0xCCE18F16
+2026-12-19 05:55:13.479 Df SnowDay[11357:7e77] (Foundation) 05:55:13.480 [mesen] [iNes] Mapper: 0 Sub:0
+2026-12-19 05:55:13.479 Df SnowDay[11357:7e77] (Foundation) 05:55:13.480 [mesen] [iNes] PRG ROM: 16 KB
+2026-12-19 05:55:13.479 Df SnowDay[11357:7e77] (Foundation) 05:55:13.480 [mesen] [iNes] CHR ROM: 0 KB
+2026-12-19 05:55:13.479 Df SnowDay[11357:7e77] (Foundation) 05:55:13.480 [mesen] [iNes] CHR RAM: 8 KB
+2026-12-19 05:55:13.480 Df SnowDay[11357:7e77] (Foundation) 05:55:13.480 [mesen] [iNes] Mirroring: Horizontal
+2026-12-19 05:55:13.480 Df SnowDay[11357:7e77] (Foundation) 05:55:13.480 [mesen] [iNes] Battery: Yes
+2026-12-19 05:55:13.482 Df SnowDay[11357:7e77] (Foundation) 05:55:13.483 Started Mitten Quest on Mesen 0.9.9, Standard: 256x240 at 60.10 fps.
+2026-12-19 05:55:42.008 Df SnowDay[11357:7e4c] (Foundation) 05:55:42.008 Demo: quitting after 30 seconds. Last readout: 100% speed  60 fps  1% low 37  room 811%  30 MB  nominal

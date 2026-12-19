@@ -1,0 +1,302 @@
+==> /tmp/snowday-mac-samba/log/cores <==
+
+==> /tmp/snowday-mac-samba/log/log. <==
+[2026/12/19 05:55:43.234725,  2] ../../source3/smbd/open.c:1432(open_file)
+  runner opened file Snow Day/library/index.json.part-3362-CDE8E99B-C8F87BAF read=Yes write=No (numopen=2)
+[2026/12/19 05:55:43.236285,  3] ../../source3/lib/util.c:817(fcntl_getlock)
+  fcntl_getlock: fd 29 is returned info 2 pid 0
+[2026/12/19 05:55:43.236594,  3] ../../source3/smbd/smb2_read.c:424(smb2_read_complete)
+  smbd_smb2_read: fnum 1142813462, file Snow Day/library/index.json.part-3362-CDE8E99B-C8F87BAF, length=3362 offset=0 read=3362
+[2026/12/19 05:55:43.236959,  2] ../../source3/smbd/close.c:986(close_normal_file)
+  runner closed file Snow Day/library/index.json.part-3362-CDE8E99B-C8F87BAF (numopen=0) NT_STATUS_OK
+[2026/12/19 05:55:43.249043,  2] ../../source3/smbd/open.c:1432(open_file)
+  runner opened file Snow Day/library/index.json read=No write=No (numopen=2)
+[2026/12/19 05:55:43.249554,  2] ../../source3/smbd/close.c:986(close_normal_file)
+  runner closed file Snow Day/library/index.json (numopen=1) NT_STATUS_OK
+[2026/12/19 05:55:43.251801,  2] ../../source3/smbd/open.c:5203(open_directory)
+  open_directory: unable to create Snow Day. Error was NT_STATUS_OBJECT_NAME_COLLISION
+[2026/12/19 05:55:43.251964,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[1] status[NT_STATUS_OBJECT_NAME_COLLISION] || at ../../source3/smbd/smb2_create.c:394
+[2026/12/19 05:55:43.252051,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[5] status[NT_STATUS_OBJECT_NAME_COLLISION] || at ../../source3/smbd/smb2_server.c:3341
+[2026/12/19 05:55:43.252917,  2] ../../source3/smbd/open.c:5203(open_directory)
+  open_directory: unable to create Snow Day/library. Error was NT_STATUS_OBJECT_NAME_COLLISION
+[2026/12/19 05:55:43.253060,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[1] status[NT_STATUS_OBJECT_NAME_COLLISION] || at ../../source3/smbd/smb2_create.c:394
+[2026/12/19 05:55:43.253159,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[5] status[NT_STATUS_OBJECT_NAME_COLLISION] || at ../../source3/smbd/smb2_server.c:3341
+[2026/12/19 05:55:43.254208,  2] ../../source3/smbd/open.c:5203(open_directory)
+  open_directory: unable to create Snow Day/library/.history. Error was NT_STATUS_OBJECT_NAME_COLLISION
+[2026/12/19 05:55:43.254443,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[1] status[NT_STATUS_OBJECT_NAME_COLLISION] || at ../../source3/smbd/smb2_create.c:394
+[2026/12/19 05:55:43.254584,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[5] status[NT_STATUS_OBJECT_NAME_COLLISION] || at ../../source3/smbd/smb2_server.c:3341
+[2026/12/19 05:55:43.256503,  2] ../../source3/smbd/open.c:1432(open_file)
+  runner opened file Snow Day/library/index.json read=Yes write=No (numopen=2)
+[2026/12/19 05:55:43.258421,  3] ../../source3/smbd/smb2_trans2.c:4873(smbd_do_setfilepathinfo)
+  smbd_do_setfilepathinfo: Snow Day/library/index.json (fnum 851644145) info_level=65290 totdata=128
+[2026/12/19 05:55:43.261844,  3] ../../source3/smbd/smb2_reply.c:1601(rename_internals_fsp)
+  rename_internals_fsp: succeeded doing rename on Snow Day/library/index.json -> Snow Day/library/.history/index.json.1797659715122
+[2026/12/19 05:55:43.262429,  2] ../../source3/smbd/close.c:986(close_normal_file)
+  runner closed file Snow Day/library/.history/index.json.1797659715122 (numopen=1) NT_STATUS_OK
+[2026/12/19 05:55:43.264636,  2] ../../source3/smbd/open.c:1432(open_file)
+  runner opened file Snow Day/library/index.json.part-3362-CDE8E99B-C8F87BAF read=Yes write=No (numopen=2)
+[2026/12/19 05:55:43.265600,  3] ../../source3/smbd/smb2_trans2.c:4873(smbd_do_setfilepathinfo)
+  smbd_do_setfilepathinfo: Snow Day/library/index.json.part-3362-CDE8E99B-C8F87BAF (fnum 362219620) info_level=65290 totdata=82
+[2026/12/19 05:55:43.269654,  3] ../../source3/smbd/smb2_reply.c:1601(rename_internals_fsp)
+  rename_internals_fsp: succeeded doing rename on Snow Day/library/index.json.part-3362-CDE8E99B-C8F87BAF -> Snow Day/library/index.json
+[2026/12/19 05:55:43.270228,  2] ../../source3/smbd/close.c:986(close_normal_file)
+  runner closed file Snow Day/library/index.json (numopen=1) NT_STATUS_OK
+[2026/12/19 05:55:43.280885,  3] ../../source3/smbd/dir.c:723(smbd_dirptr_get_entry)
+  smbd_dirptr_get_entry: mask=[*] found . fname=. (.)
+[2026/12/19 05:55:43.281689,  3] ../../source3/smbd/dir.c:723(smbd_dirptr_get_entry)
+  smbd_dirptr_get_entry: mask=[*] found .. fname=.. (..)
+[2026/12/19 05:55:43.282231,  3] ../../source3/smbd/dir.c:723(smbd_dirptr_get_entry)
+  smbd_dirptr_get_entry: mask=[*] found index.json.1797659715122 fname=index.json.1797659715122 (index.json.1797659715122)
+[2026/12/19 05:55:43.282879,  3] ../../source3/smbd/dir.c:723(smbd_dirptr_get_entry)
+  smbd_dirptr_get_entry: mask=[*] found index.json.1797659690613 fname=index.json.1797659690613 (index.json.1797659690613)
+[2026/12/19 05:55:43.283181,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[1] status[STATUS_NO_MORE_FILES] || at ../../source3/smbd/smb2_query_directory.c:161
+[2026/12/19 05:55:43.285159,  2] ../../source3/smbd/open.c:1432(open_file)
+  runner opened file Snow Day/library/index.json read=No write=No (numopen=2)
+[2026/12/19 05:55:43.285445,  2] ../../source3/smbd/close.c:986(close_normal_file)
+  runner closed file Snow Day/library/index.json (numopen=1) NT_STATUS_OK
+[2026/12/19 05:55:43.287027,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[1] status[NT_STATUS_OBJECT_NAME_NOT_FOUND] || at ../../source3/smbd/smb2_create.c:394
+[2026/12/19 05:55:43.287423,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[1] status[NT_STATUS_OBJECT_PATH_NOT_FOUND] || at ../../source3/smbd/smb2_create.c:394
+[2026/12/19 05:55:43.287715,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[1] status[NT_STATUS_OBJECT_PATH_NOT_FOUND] || at ../../source3/smbd/smb2_create.c:394
+[2026/12/19 05:55:43.287801,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[5] status[NT_STATUS_OBJECT_PATH_NOT_FOUND] || at ../../source3/smbd/smb2_server.c:3341
+[2026/12/19 05:55:43.287895,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[9] status[NT_STATUS_OBJECT_PATH_NOT_FOUND] || at ../../source3/smbd/smb2_server.c:3341
+[2026/12/19 05:55:43.289962,  2] ../../source3/smbd/open.c:5203(open_directory)
+  open_directory: unable to create Snow Day. Error was NT_STATUS_OBJECT_NAME_COLLISION
+[2026/12/19 05:55:43.290121,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[1] status[NT_STATUS_OBJECT_NAME_COLLISION] || at ../../source3/smbd/smb2_create.c:394
+[2026/12/19 05:55:43.290224,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[5] status[NT_STATUS_OBJECT_NAME_COLLISION] || at ../../source3/smbd/smb2_server.c:3341
+[2026/12/19 05:55:43.293179,  2] ../../source3/smbd/open.c:1432(open_file)
+  runner opened file Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933 read=Yes write=Yes (numopen=2)
+[2026/12/19 05:55:43.329116,  3] ../../source3/lib/util.c:817(fcntl_getlock)
+  fcntl_getlock: fd 29 is returned info 2 pid 0
+[2026/12/19 05:55:43.329603,  3] ../../source3/smbd/smb2_write.c:220(smb2_write_complete_internal)
+  smb2: fnum 1002942829, file Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933, length=1006 offset=0 wrote=1006
+[2026/12/19 05:55:43.344873,  2] ../../source3/smbd/close.c:986(close_normal_file)
+  runner closed file Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933 (numopen=0) NT_STATUS_OK
+[2026/12/19 05:55:43.346537,  2] ../../source3/smbd/open.c:1432(open_file)
+  runner opened file Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933 read=No write=No (numopen=2)
+[2026/12/19 05:55:43.346736,  2] ../../source3/smbd/close.c:986(close_normal_file)
+  runner closed file Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933 (numopen=1) NT_STATUS_OK
+[2026/12/19 05:55:43.349753,  2] ../../source3/smbd/open.c:1432(open_file)
+  runner opened file Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933 read=No write=No (numopen=2)
+[2026/12/19 05:55:43.351072,  2] ../../source3/smbd/close.c:986(close_normal_file)
+  runner closed file Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933 (numopen=1) NT_STATUS_OK
+[2026/12/19 05:55:43.353316,  2] ../../source3/smbd/open.c:1432(open_file)
+  runner opened file Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933 read=Yes write=No (numopen=2)
+[2026/12/19 05:55:43.358711,  3] ../../source3/lib/util.c:817(fcntl_getlock)
+  fcntl_getlock: fd 29 is returned info 2 pid 0
+[2026/12/19 05:55:43.360391,  3] ../../source3/smbd/smb2_read.c:424(smb2_read_complete)
+  smbd_smb2_read: fnum 373594833, file Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933, length=1006 offset=0 read=1006
+[2026/12/19 05:55:43.360759,  2] ../../source3/smbd/close.c:986(close_normal_file)
+  runner closed file Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933 (numopen=0) NT_STATUS_OK
+[2026/12/19 05:55:43.361971,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[1] status[NT_STATUS_OBJECT_NAME_NOT_FOUND] || at ../../source3/smbd/smb2_create.c:394
+[2026/12/19 05:55:43.362100,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[5] status[NT_STATUS_OBJECT_NAME_NOT_FOUND] || at ../../source3/smbd/smb2_server.c:3341
+[2026/12/19 05:55:43.362210,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[9] status[NT_STATUS_OBJECT_NAME_NOT_FOUND] || at ../../source3/smbd/smb2_server.c:3341
+[2026/12/19 05:55:43.364621,  2] ../../source3/smbd/open.c:1432(open_file)
+  runner opened file Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933 read=Yes write=No (numopen=2)
+[2026/12/19 05:55:43.365914,  3] ../../source3/smbd/smb2_trans2.c:4873(smbd_do_setfilepathinfo)
+  smbd_do_setfilepathinfo: Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933 (fnum 1989357087) info_level=65290 totdata=78
+[2026/12/19 05:55:43.368769,  3] ../../source3/smbd/smb2_reply.c:1601(rename_internals_fsp)
+  rename_internals_fsp: succeeded doing rename on Snow Day/logs/snowday.log.part-1006-9C98AE69-98207933 -> Snow Day/logs/snowday.log
+[2026/12/19 05:55:43.369300,  2] ../../source3/smbd/close.c:986(close_normal_file)
+  runner closed file Snow Day/logs/snowday.log (numopen=1) NT_STATUS_OK
+[2026/12/19 05:55:43.371517,  3] ../../source3/smbd/smb2_server.c:4153(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: idx[1] status[NT_STATUS_OBJECT_NAME_NOT_FOUND] || at ../../source3/smbd/smb2_create.c:394
+[2026/12/19 05:55:43.373702,  2] ../../source3/smbd/open.c:1432(open_file)
+  runner opened file Snow Day/logs/snowday.log read=No write=No (numopen=2)
+[2026/12/19 05:55:43.373969,  2] ../../source3/smbd/close.c:986(close_normal_file)
+  runner closed file Snow Day/logs/snowday.log (numopen=1) NT_STATUS_OK
+
+==> /tmp/snowday-mac-samba/log/log.127.0.0.1 <==
+[2026/12/19 05:55:11.552642,  5] ../../source3/auth/auth.c:52(smb_register_auth)
+  Attempting to register auth backend sam_netlogon3
+[2026/12/19 05:55:11.552710,  5] ../../source3/auth/auth.c:64(smb_register_auth)
+  Successfully added auth method 'sam_netlogon3'
+[2026/12/19 05:55:11.552778,  5] ../../source3/auth/auth.c:52(smb_register_auth)
+  Attempting to register auth backend winbind
+[2026/12/19 05:55:11.552860,  5] ../../source3/auth/auth.c:64(smb_register_auth)
+  Successfully added auth method 'winbind'
+[2026/12/19 05:55:11.552942,  5] ../../source3/auth/auth.c:52(smb_register_auth)
+  Attempting to register auth backend unix
+[2026/12/19 05:55:11.553140,  5] ../../source3/auth/auth.c:64(smb_register_auth)
+  Successfully added auth method 'unix'
+[2026/12/19 05:55:11.553221,  5] ../../source3/auth/auth.c:436(load_auth_module)
+  load_auth_module: Attempting to find an auth method to match anonymous
+[2026/12/19 05:55:11.553310,  5] ../../source3/auth/auth.c:470(load_auth_module)
+  load_auth_module: auth method anonymous has a valid init
+[2026/12/19 05:55:11.553389,  5] ../../source3/auth/auth.c:436(load_auth_module)
+  load_auth_module: Attempting to find an auth method to match sam_ignoredomain
+[2026/12/19 05:55:11.553487,  5] ../../source3/auth/auth.c:470(load_auth_module)
+  load_auth_module: auth method sam_ignoredomain has a valid init
+[2026/12/19 05:55:11.555196,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'gssapi_spnego' registered
+[2026/12/19 05:55:11.555506,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'gssapi_krb5' registered
+[2026/12/19 05:55:11.555588,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'gssapi_krb5_sasl' registered
+[2026/12/19 05:55:11.555692,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'spnego' registered
+[2026/12/19 05:55:11.555788,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'schannel' registered
+[2026/12/19 05:55:11.555964,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'ncalrpc_as_system' registered
+[2026/12/19 05:55:11.556044,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'sasl-EXTERNAL' registered
+[2026/12/19 05:55:11.556128,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'ntlmssp' registered
+[2026/12/19 05:55:11.556215,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'ntlmssp_resume_ccache' registered
+[2026/12/19 05:55:11.556301,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'http_basic' registered
+[2026/12/19 05:55:11.556496,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'http_ntlm' registered
+[2026/12/19 05:55:11.556634,  3] ../../auth/gensec/gensec_start.c:1074(gensec_register)
+  GENSEC backend 'http_negotiate' registered
+[2026/12/19 05:55:11.556928,  5] ../../auth/gensec/gensec_start.c:836(gensec_start_mech)
+  Starting GENSEC mechanism spnego
+[2026/12/19 05:55:11.557096,  5] ../../auth/gensec/gensec_start.c:836(gensec_start_mech)
+  Starting GENSEC submechanism ntlmssp
+[2026/12/19 05:55:11.569896,  5] ../../source3/auth/auth.c:577(make_auth3_context_for_ntlm)
+  make_auth3_context_for_ntlm: Making default auth method list for server role = 'standalone server', encrypt passwords = yes
+[2026/12/19 05:55:11.570640,  5] ../../source3/auth/auth.c:436(load_auth_module)
+  load_auth_module: Attempting to find an auth method to match anonymous
+[2026/12/19 05:55:11.570868,  5] ../../source3/auth/auth.c:470(load_auth_module)
+  load_auth_module: auth method anonymous has a valid init
+[2026/12/19 05:55:11.571065,  5] ../../source3/auth/auth.c:436(load_auth_module)
+  load_auth_module: Attempting to find an auth method to match sam_ignoredomain
+[2026/12/19 05:55:11.571778,  5] ../../source3/auth/auth.c:470(load_auth_module)
+  load_auth_module: auth method sam_ignoredomain has a valid init
+[2026/12/19 05:55:11.572712,  5] ../../auth/gensec/gensec_start.c:836(gensec_start_mech)
+  Starting GENSEC mechanism spnego
+[2026/12/19 05:55:11.574754,  5] ../../auth/gensec/gensec_start.c:836(gensec_start_mech)
+  Starting GENSEC submechanism ntlmssp
+[2026/12/19 05:55:11.575037,  3] ../../auth/ntlmssp/ntlmssp_util.c:78(debug_ntlmssp_flags)
+  Got NTLMSSP neg_flags=0x20080227
+    NTLMSSP_NEGOTIATE_UNICODE
+    NTLMSSP_NEGOTIATE_OEM
+    NTLMSSP_REQUEST_TARGET
+    NTLMSSP_NEGOTIATE_SEAL
+    NTLMSSP_NEGOTIATE_NTLM
+    NTLMSSP_NEGOTIATE_EXTENDED_SESSIONSECURITY
+    NTLMSSP_NEGOTIATE_128
+[2026/12/19 05:55:11.576924,  3] ../../auth/ntlmssp/ntlmssp_server.c:510(ntlmssp_server_preauth)
+  Got user=[runner] domain=[] workstation=[] len1=24 len2=510
+[2026/12/19 05:55:11.577146,  5] ../../source3/auth/auth_util.c:126(make_user_info_map)
+  Mapping user []\[runner] from workstation []
+[2026/12/19 05:55:11.577235,  5] ../../source3/auth/user_info.c:64(make_user_info)
+  attempting to make a user_info for runner (runner)
+[2026/12/19 05:55:11.577308,  5] ../../source3/auth/user_info.c:72(make_user_info)
+  making strings for runner's user_info struct
+[2026/12/19 05:55:11.577390,  5] ../../source3/auth/user_info.c:117(make_user_info)
+  making blobs for runner's user_info struct
+[2026/12/19 05:55:11.577460,  3] ../../source3/auth/auth.c:206(auth_check_ntlm_password)
+  auth_check_ntlm_password: check_ntlm_password:  Checking password for unmapped user []\[runner]@[] with the new password interface
+[2026/12/19 05:55:11.577528,  3] ../../source3/auth/auth.c:211(auth_check_ntlm_password)
+  auth_check_ntlm_password: check_ntlm_password:  mapped user is: []\[runner]@[]
+[2026/12/19 05:55:11.581251,  3] ../../source3/passdb/lookup_sid.c:1828(get_primary_group_sid)
+  Forcing Primary Group to 'Domain Users' for runner
+[2026/12/19 05:55:11.587601,  3] ../../source3/passdb/lookup_sid.c:1828(get_primary_group_sid)
+  Forcing Primary Group to 'Domain Users' for runner
+[2026/12/19 05:55:11.588940,  4] ../../source3/auth/check_samsec.c:191(sam_account_ok)
+  sam_account_ok: Checking SMB password for user runner
+[2026/12/19 05:55:11.589326,  5] ../../source3/auth/check_samsec.c:173(logon_hours_ok)
+  logon_hours_ok: user runner allowed to logon at this time (Sat Dec 19 05:55:11 2026
+  )
+[2026/12/19 05:55:11.604882,  5] ../../source3/auth/server_info_sam.c:115(make_server_info_sam)
+  make_server_info_sam: made server info for user runner -> runner
+[2026/12/19 05:55:11.605855,  3] ../../source3/auth/auth.c:275(auth_check_ntlm_password)
+  auth_check_ntlm_password: sam_ignoredomain authentication for user [runner] succeeded
+[2026/12/19 05:55:11.608141,  5] ../../source3/auth/auth.c:302(auth_check_ntlm_password)
+  check_ntlm_password:  PAM Account for user [runner] succeeded
+[2026/12/19 05:55:11.609938,  3] ../../auth/auth_log.c:878(log_authentication_event_human_readable)
+  Auth: [SMB2,(null)] user []\[runner] at [Sat, 19 Dec 2026 05:55:11.609476 UTC] with [NTLMv2] status [NT_STATUS_OK] workstation [] remote host [ipv4:127.0.0.1:51217] became [SJC22-BE107-CDC67E37-5D12-44CF-9B60-09DF2AAC3396-4661C5F6F1F2]\[runner] [S-1-5-21-1070955442-1189431225-690139743-1000]. local host [ipv4:127.0.0.1:4455] 
+[2026/12/19 05:55:11.610110,  3] ../../auth/auth_log.c:683(log_no_json)
+  log_no_json: JSON auth logs not available unless compiled with jansson
+[2026/12/19 05:55:11.610351,  2] ../../source3/auth/auth.c:338(auth_check_ntlm_password)
+  check_ntlm_password:  authentication for user [runner] -> [runner] -> [runner] succeeded
+[2026/12/19 05:55:11.610506,  3] ../../source3/param/loadparm.c:4047(lp_load_ex)
+  lp_load_ex: refreshing parameters
+[2026/12/19 05:55:11.610614,  3] ../../source3/param/loadparm.c:579(loadparm_s3_init_globals)
+  Initialising global parameters
+[2026/12/19 05:55:11.610716,  2] ../../source3/param/loadparm.c:342(max_open_files)
+  max_open_files: increasing sysctl_max (10240) to minimum Windows limit (16384)
+[2026/12/19 05:55:11.611125,  3] ../../source3/param/loadparm.c:2948(lp_do_section)
+  Processing section "[global]"
+[2026/12/19 05:55:11.611908,  3] ../../source3/param/loadparm.c:1755(lp_add_ipc)
+  adding IPC service
+[2026/12/19 05:55:11.621068,  3] ../../source3/auth/token_util.c:708(finalize_local_nt_token)
+  Failed to fetch domain sid for WORKGROUP
+[2026/12/19 05:55:11.628417,  3] ../../source3/smbd/password.c:86(register_homes_share)
+  Adding homes service for user 'runner' using home directory: '/Users/runner'
+
+==> /tmp/snowday-mac-samba/log/log.cleanupd <==
+
+==> /tmp/snowday-mac-samba/log/log.notifyd <==
+
+==> /tmp/snowday-mac-samba/log/log.smbd <==
+[2026/12/19 05:54:39.312643,  0] ../../source3/smbd/server.c:2536(main)
+  smbd version 4.25.3 started.
+  Copyright Andrew Tridgell and the Samba Team 1992-2026
+[2026/12/19 05:54:39.312703,  2] ../../source3/smbd/server.c:2539(main)
+  uid=0 gid=0 euid=0 egid=0
+[2026/12/19 05:54:39.326997,  2] ../../source3/lib/dmallocmsg.c:78(register_dmalloc_msgs)
+  Registered MSG_REQ_DMALLOC_MARK and LOG_CHANGED
+[2026/12/19 05:54:39.327115,  3] ../../source3/param/loadparm.c:4047(lp_load_ex)
+  lp_load_ex: refreshing parameters
+[2026/12/19 05:54:39.327155,  3] ../../source3/param/loadparm.c:579(loadparm_s3_init_globals)
+  Initialising global parameters
+[2026/12/19 05:54:39.327324,  2] ../../source3/param/loadparm.c:342(max_open_files)
+  max_open_files: increasing sysctl_max (10240) to minimum Windows limit (16384)
+[2026/12/19 05:54:39.328299,  2] ../../source3/param/loadparm.c:350(max_open_files)
+  rlimit_max: increasing rlimit_max (10240) to minimum Windows limit (16384)
+[2026/12/19 05:54:39.328399,  3] ../../source3/param/loadparm.c:2948(lp_do_section)
+  Processing section "[global]"
+[2026/12/19 05:54:39.328586,  3] ../../source3/param/loadparm.c:1755(lp_add_ipc)
+  adding IPC service
+  added interface lo0 ip=127.0.0.1 bcast=127.255.255.255 netmask=255.0.0.0
+[2026/12/19 05:54:39.328847,  3] ../../source3/smbd/server.c:2607(main)
+  loaded services
+[2026/12/19 05:54:39.329985,  3] ../../source3/profile/profile_dummy.c:30(set_profile_level)
+  set_profile_level: INFO: Profiling support unavailable in this build.
+[2026/12/19 05:54:39.330008,  3] ../../source3/smbd/server.c:2639(main)
+  Becoming a daemon.
+[2026/12/19 05:54:39.351898,  3] ../../source3/lib/util_procid.c:54(pid_to_procid)
+  pid_to_procid: messaging_dgm_get_unique failed: No such file or directory
+[2026/12/19 05:54:39.357484,  2] ../../lib/tdb_wrap/tdb_wrap.c:65(tdb_wrap_log)
+  tdb(/tmp/snowday-mac-samba/state/registry.tdb): tdb_open_ex: could not open file /tmp/snowday-mac-samba/state/registry.tdb: No such file or directory
+[2026/12/19 05:54:39.357765,  3] ../../lib/dbwrap/dbwrap_tdb.c:972(db_open_tdb)
+  Could not open tdb: No such file or directory
+[2026/12/19 05:54:39.431669,  3] ../../source3/auth/token_util.c:708(finalize_local_nt_token)
+  Failed to fetch domain sid for WORKGROUP
+[2026/12/19 05:54:39.477662,  2] ../../source3/smbd/server.c:1790(smbd_parent_loop)
+  waiting for connections
+[2026/12/19 05:54:40.553084,  3] ../../source3/smbd/smb2_server.c:1239(smbXsrv_server_multi_channel_enabled)
+  'server multi channel support' enabled but not supported on Darwin (27.2.0)
+  Please report this on https://bugzilla.samba.org/show_bug.cgi?id=11897
+[2026/12/19 05:54:40.553782,  3] ../../lib/util/access.c:374(allow_access)
+  Allowed connection from 127.0.0.1 (127.0.0.1)
+[2026/12/19 05:54:46.270318,  3] ../../source3/smbd/smb2_server.c:1239(smbXsrv_server_multi_channel_enabled)
+  'server multi channel support' enabled but not supported on Darwin (27.2.0)
+  Please report this on https://bugzilla.samba.org/show_bug.cgi?id=11897
+[2026/12/19 05:54:46.276047,  3] ../../lib/util/access.c:374(allow_access)
+  Allowed connection from 127.0.0.1 (127.0.0.1)
+[2026/12/19 05:55:11.541109,  3] ../../source3/smbd/smb2_server.c:1239(smbXsrv_server_multi_channel_enabled)
+  'server multi channel support' enabled but not supported on Darwin (27.2.0)
+  Please report this on https://bugzilla.samba.org/show_bug.cgi?id=11897
+[2026/12/19 05:55:11.541845,  3] ../../lib/util/access.c:374(allow_access)
+  Allowed connection from 127.0.0.1 (127.0.0.1)

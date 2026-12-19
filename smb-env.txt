@@ -1,0 +1,3 @@
+SNOWDAY_SMB=127.0.0.1:4455/games
+SNOWDAY_SMB_USER=runner
+SNOWDAY_SMB_PASSWORD=hold-the-picture

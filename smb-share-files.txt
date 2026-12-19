@@ -1,0 +1,9 @@
+Snow Day/library/.history/index.json.1797659690613
+Snow Day/library/.history/index.json.1797659715122
+Snow Day/library/index.json
+Snow Day/logs/snowday.log
+Snow Day/reports/speed-report.json
+Snow Day/reports/speed-report.txt
+Snow Day/saves/nes/mitten-quest-2b3e1390/auto.png
+Snow Day/saves/nes/mitten-quest-2b3e1390/auto.state
+Snow Day/saves/nes/mitten-quest-2b3e1390/battery.srm
