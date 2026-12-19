@@ -1,0 +1,40 @@
+name: Cores from source
+
+# Started by hand. Builds each emulator core at the commit pinned in Cores/cores.lock, for Apple TV and for the
+# simulator, one job per core so they run side by side. Each job uploads its framework as an artifact. This is
+# how release builds are meant to get their cores; v0.1.0 still uses the libretro buildbot (fetch-cores.sh).
+on:
+  workflow_dispatch:
+    inputs:
+      cores:
+        description: Cores to build (space separated), or empty for all
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.core }} (${{ matrix.sdk }})
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        core: [mesen_libretro, bsnes_libretro, sameboy_libretro, mgba_libretro, mednafen_psx_hw_libretro, pcsx_rearmed_libretro, mupen64plus_next_libretro]
+        sdk: [appletvos, appletvsimulator]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build
+        if: inputs.cores == '' || contains(inputs.cores, matrix.core)
+        run: |
+          flag=""
+          if [ "${{ matrix.sdk }}" = "appletvsimulator" ]; then flag="--simulator"; fi
+          scripts/build-cores.sh $flag ${{ matrix.core }}
+      - uses: actions/upload-artifact@v4
+        if: inputs.cores == '' || contains(inputs.cores, matrix.core)
+        with:
+          name: core-${{ matrix.core }}-${{ matrix.sdk }}
+          path: Cores/build/${{ matrix.sdk }}/*.framework
+          if-no-files-found: error
