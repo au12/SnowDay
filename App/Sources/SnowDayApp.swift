@@ -49,6 +49,8 @@ struct RootView: View {
                 SetupView()
             case .home:
                 HomeView()
+                    .environment(\.quiet, model.playing != nil)
+                    .opacity(model.playing == nil ? 1 : 0)
             }
             if let launch = model.launch { LaunchOverlay(state: launch) }
             if let runner = model.playing { PlayerView(runner: runner).id(runner.id) }

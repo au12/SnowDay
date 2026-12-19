@@ -157,7 +157,7 @@ struct HomeView: View {
     private var footer: some View {
         HStack(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 8) {
-                statusLine("SHARE", model.settings.games?.displayName ?? "not set up", ok: model.shareOnline, bad: "AWAY")
+                statusLine("SHARE", model.shareLabel ?? model.settings.games?.displayName ?? "not set up", ok: model.shareOnline, bad: "AWAY")
                 statusLine("SAVES", saveText, ok: model.saveStatus.pending == 0, bad: "WAITING")
                 statusLine("PADS ", padCount == 0 ? "none connected" : "\(padCount) connected", ok: padCount > 0, bad: "NONE")
             }

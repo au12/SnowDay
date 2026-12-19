@@ -99,7 +99,18 @@ struct Snowflake: View {
 }
 
 /// Slow pixel snow behind the home screen, in the console colours. Quiet enough to read over.
+/// True while a game is on screen: the menus underneath stop animating so the emulator gets the whole machine.
+private struct QuietKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues {
+    var quiet: Bool {
+        get { self[QuietKey.self] }
+        set { self[QuietKey.self] = newValue }
+    }
+}
+
 struct SnowBackground: View {
+    @Environment(\.quiet) private var quiet
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private struct Flake { var x: Double; var speed: Double; var phase: Double; var size: Double; var color: Color }
     private let flakes: [Flake] = {
         var rng = SystemRandomNumberGenerator()
@@ -112,7 +123,7 @@ struct SnowBackground: View {
     }()
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 20)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 15, paused: quiet || reduceMotion)) { timeline in
             Canvas { context, size in
                 let t = timeline.date.timeIntervalSinceReferenceDate
                 for flake in flakes {

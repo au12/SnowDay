@@ -19,6 +19,8 @@ final class AppModel: ObservableObject {
     @Published var launch: LaunchState?
     @Published var playing: GameRunner?
     @Published var skipped: [String] = []
+    /// Shown instead of the server's name when the games come from somewhere else (the simulator's test folder).
+    @Published var shareLabel: String?
 
     let sessions: SessionStore
     let vault: SaveVault
@@ -64,6 +66,7 @@ final class AppModel: ObservableObject {
         log("Demo share at \(folder.path), screen '\(screen)'.")
         if screen == "setup" { stage = .setup; return }
         let share = LocalShareClient(root: folder)
+        shareLabel = "test folder"
         games = share
         saves = share
         shareOnline = true

@@ -25,9 +25,16 @@ for fw in "$app"/Frameworks/*.framework; do [ -d "$fw" ] && codesign --force --s
 codesign --force --sign - "$app"
 
 say "Looking for an Apple TV simulator"
-udid="$(t 120 xcrun simctl list devices available | grep "Apple TV" | head -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')"
+# The 1080p Apple TV: a 4K simulator draws four times the pixels in software on a runner with no real GPU.
+t 120 xcrun simctl list devices available > "$out/devices.txt" 2>&1
+udid="$(grep "Apple TV" "$out/devices.txt" | grep "1080p" | head -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')"
+[ -n "$udid" ] || udid="$(grep "Apple TV" "$out/devices.txt" | grep -v "4K" | head -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')"
+rm -f "$out/devices.txt"
 if [ -z "$udid" ]; then
-  type="$(t 60 xcrun simctl list devicetypes | grep "Apple TV" | tail -1 | grep -oE 'com\.apple\.CoreSimulator\.SimDeviceType\.[A-Za-z0-9-]+')"
+  t 60 xcrun simctl list devicetypes > "$out/types.txt" 2>&1
+  type="$(grep "Apple TV" "$out/types.txt" | grep "1080p" | tail -1 | grep -oE 'com\.apple\.CoreSimulator\.SimDeviceType\.[A-Za-z0-9-]+')"
+  [ -n "$type" ] || type="$(grep "Apple TV" "$out/types.txt" | tail -1 | grep -oE 'com\.apple\.CoreSimulator\.SimDeviceType\.[A-Za-z0-9-]+')"
+  rm -f "$out/types.txt"
   say "None yet; making one ($type)"
   udid="$(t 120 xcrun simctl create "Snow Day TV" "$type")"
 fi
@@ -42,9 +49,10 @@ picture() {
   t 60 xcrun simctl io "$udid" screenshot --type=png "$out/$1.png" > /dev/null 2>&1 || say "no picture for $1"
   sips -s format jpeg -s formatOptions 82 -Z 1920 "$out/$1.png" --out "$out/$1.jpg" > /dev/null 2>&1 && rm -f "$out/$1.png"
 }
+# A simulator app is a process on this Mac, so the surest way to end it is to kill it here.
+stop_app() { pkill -9 -f "/SnowDay.app/SnowDay" 2>/dev/null; sleep 2; }
 launch() {
-  t 30 xcrun simctl terminate "$udid" $ID > /dev/null 2>&1
-  sleep 1
+  stop_app
   say "Launching for $1"
   t 60 xcrun simctl launch "$udid" $ID -SnowDayDemo "$demo" "${@:2}" > "$out/launch.txt" 2>&1 || echo "::warning::launch failed for $1"
   cat "$out/launch.txt"; rm -f "$out/launch.txt"
@@ -56,12 +64,12 @@ launch 02-console -SnowDayScreen console;    sleep 8;  picture 02-console;  echo
 launch 03-search -SnowDayScreen search;      sleep 8;  picture 03-search;   echo "search: running $(alive)"
 launch 04-settings -SnowDayScreen settings;  sleep 8;  picture 04-settings; echo "settings: running $(alive)"
 launch 05-setup -SnowDayScreen setup;        sleep 8;  picture 05-setup;    echo "setup: running $(alive)"
-launch 06-playing -SnowDayPlay "Snowball Fight.nes" -SnowDayQuitAfter 28
-sleep 12; picture 06-playing; say "playing: running $(alive)"
-sleep 26; picture 07-after-quit; say "after quit: running $(alive)"
+launch 06-playing -SnowDayPlay "Snowball Fight.nes" -SnowDayQuitAfter 40
+sleep 15; picture 06-playing; say "playing: running $(alive)"
+sleep 40; picture 07-after-quit; say "after quit: running $(alive)"
 launch 08-pause -SnowDayPlay "Sled Dog Derby.nes" -SnowDayScreen pause
 sleep 12; picture 08-pause; say "pause: running $(alive)"
-t 30 xcrun simctl terminate "$udid" $ID > /dev/null 2>&1
+stop_app
 # The simulator's own record of what the app printed.
 say "Collecting the simulator's log"
 t 120 xcrun simctl spawn "$udid" log show --last 4m --style compact --predicate 'process == "SnowDay" AND senderImagePath ENDSWITH "Foundation"' > "$out/system-log-full.txt" 2>/dev/null
