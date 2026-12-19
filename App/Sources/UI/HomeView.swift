@@ -41,7 +41,7 @@ struct HomeView: View {
                 .padding(.vertical, 56)
                 if let flicker { ChannelFlicker(console: flicker) }
             }
-            .defaultFocus($focus, model.library.lastPlayed != nil ? .resume : .console(model.library.consolesWithGames.first ?? .nes))
+            .defaultFocus($focus, startSpot)
             .navigationDestination(for: Route.self) { route in
                 switch route {
                 case .console(let console): ConsoleView(console: console)
@@ -52,6 +52,10 @@ struct HomeView: View {
         }
         .onReceive(Timer.publish(every: 2, on: .main, in: .common).autoconnect()) { _ in padCount = ControllerHub.shared.count }
         .onAppear { padCount = ControllerHub.shared.count }
+    }
+
+    private var startSpot: Spot? {
+        model.library.lastPlayed != nil ? Spot.resume : Spot.console(model.library.consolesWithGames.first ?? .nes)
     }
 
     private var header: some View {

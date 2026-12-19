@@ -6,6 +6,7 @@ let package = Package(
     platforms: [.tvOS(.v17), .macOS(.v14), .iOS(.v17)],
     products: [
         .library(name: "RetroKit", targets: ["RetroKit"]),
+        .library(name: "CRetroHost", targets: ["CRetroHost"]),
     ],
     dependencies: [
         // LGPL-2.1. Its product is a dynamic library, which is what its licence asks for.

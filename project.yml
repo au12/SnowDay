@@ -27,6 +27,8 @@ targets:
     dependencies:
       - package: RetroKit
         product: RetroKit
+      - package: RetroKit
+        product: CRetroHost
     info:
       path: App/Info.plist
       properties:
