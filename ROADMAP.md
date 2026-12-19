@@ -59,4 +59,8 @@ Starting disc games while they copy.
 | Idea | Why | Revisit |
 |---|---|---|
 | Guest sign-in | libsmb2 can't do it on SMB 3.1.1 | When libsmb2 fixes guest tree connects, or if SMB moves to the backup client |
+| GameCube through iCube's Dolphin | The speed report decides whether GameCube ships at all; the stand-in gives those numbers | When Adam's report is in |
+| ParaLLEl-RDP (Vulkan through MoltenVK) | GLideN64 is measured first; ParaLLEl needs a whole Vulkan path | If GLideN64 falls short in the report |
+| Recent games in Top Shelf | Needs an App Group, which means signing the archive with entitlements and a registered Apple TV | After TestFlight works and the Apple TV is registered |
+| RetroAchievements, profiles, starting discs while they copy | Phase 5, in the order Adam picks. Discs copy in seconds over Ethernet, so play-while-copying matters least | After the first build has been tried on the Apple TV |
 | 7z disc images | Would need the whole disc in memory to unpack | Not planned: .chd and .rvz are better |
