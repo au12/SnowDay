@@ -58,7 +58,7 @@ struct HomeView: View {
             switch UserDefaults.standard.string(forKey: "SnowDayScreen") {
             case "console": path = [.console(model.library.consolesWithGames.first ?? .nes)]
             case "search": path = [.search]
-            case "settings": path = [.settings]
+            case "settings", "controllers": path = [.settings]
             default: break
             }
             #endif

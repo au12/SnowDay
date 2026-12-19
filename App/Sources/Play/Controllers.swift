@@ -16,6 +16,14 @@ final class ControllerHub: @unchecked Sendable {
     private let lock = NSLock()
     private var pads: [GCController] = []
     private var remoteMenu = false
+    private var maps: [Console: ButtonMap] = [:]
+
+    /// The remapped buttons from Settings. Called at launch and whenever they change.
+    func setMaps(_ stored: [String: ButtonMap]) {
+        var out: [Console: ButtonMap] = [:]
+        for (key, map) in stored { if let console = Console(rawValue: key) { out[console] = map } }
+        lock.withLock { maps = out }
+    }
 
     private init() {
         let center = NotificationCenter.default
@@ -46,6 +54,22 @@ final class ControllerHub: @unchecked Sendable {
 
     /// One pad in libretro's layout: the button nearest your thumb at the bottom is B, right is A, left is Y, top is X.
     func state(port: Int, console: Console) -> PadState {
+        let map: ButtonMap? = lock.withLock { maps[console] }
+        let raw = physical(port: port, console: console)
+        return map?.apply(raw) ?? raw
+    }
+
+    /// The buttons held on any pad right now, before remapping. Used by the remapping screen to learn a button.
+    func heldOnAnyPad(console: Console) -> Set<PadState.Button> {
+        var held = Set<PadState.Button>()
+        for port in 0..<4 {
+            let s = physical(port: port, console: console)
+            for button in PadState.Button.allCases where s.isPressed(button) { held.insert(button) }
+        }
+        return held
+    }
+
+    private func physical(port: Int, console: Console) -> PadState {
         let pad: GCExtendedGamepad? = lock.withLock { port < pads.count ? pads[port].extendedGamepad : nil }
         var s = PadState()
         guard let g = pad else { return s }
@@ -78,6 +102,28 @@ final class ControllerHub: @unchecked Sendable {
         s.set(.l2, triggersAreButtons && lt > 0.35)
         s.set(.r2, triggersAreButtons && rt > 0.35)
         return s
+    }
+
+    /// The symbol tvOS uses for a button on the first pad (a cross on a PlayStation pad, an A on an Xbox pad).
+    func symbol(for button: PadState.Button) -> String? {
+        guard let g = lock.withLock({ pads.first?.extendedGamepad }) else { return nil }
+        let element: GCControllerElement?
+        switch button {
+        case .b: element = g.buttonA
+        case .a: element = g.buttonB
+        case .y: element = g.buttonX
+        case .x: element = g.buttonY
+        case .l: element = g.leftShoulder
+        case .r: element = g.rightShoulder
+        case .l2: element = g.leftTrigger
+        case .r2: element = g.rightTrigger
+        case .l3: element = g.leftThumbstickButton
+        case .r3: element = g.rightThumbstickButton
+        case .start: element = g.buttonMenu
+        case .select: element = g.buttonOptions
+        case .up, .down, .left, .right: element = g.dpad
+        }
+        return element?.sfSymbolsName
     }
 
     /// Raw pad for the GameCube adapter, which keeps the triggers' full travel.

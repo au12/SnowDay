@@ -46,6 +46,7 @@ final class AppModel: ObservableObject {
 
     /// First thing at launch: clear whatever a previous run left behind, then connect.
     func start() async {
+        ControllerHub.shared.setMaps(settings.buttonMaps)
         let removed = sessions.cleanUpAtLaunch(policy: settings.keep)
         log("Launch. Removed \(removed) leftover session folder(s).")
         Task { for await status in await vault.updates() { self.saveStatus = status } }
@@ -205,6 +206,7 @@ final class AppModel: ObservableObject {
     func updateSettings(_ change: (inout Settings) -> Void) {
         change(&settings)
         settings.save()
+        ControllerHub.shared.setMaps(settings.buttonMaps)
     }
 
     // MARK: Playing

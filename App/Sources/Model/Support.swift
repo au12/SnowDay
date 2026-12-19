@@ -57,6 +57,22 @@ struct Settings: Codable, Equatable {
     var showSpeed = true
     var preferredCore: [String: String] = [:]       // console → core id
     var preferredRenderer: [String: String] = [:]   // core id → renderer id
+    var buttonMaps: [String: ButtonMap] = [:]        // console → remapped buttons
+
+    init() {}
+
+    // Settings saved by an older build lack the newer keys; each one falls back to its default.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        games = try c.decodeIfPresent(ShareAddress.self, forKey: .games)
+        saves = try c.decodeIfPresent(ShareAddress.self, forKey: .saves)
+        keep = try c.decodeIfPresent(KeepPolicy.self, forKey: .keep) ?? .deleteOnQuit
+        filter = try c.decodeIfPresent(PictureFilter.self, forKey: .filter) ?? .sharp
+        showSpeed = try c.decodeIfPresent(Bool.self, forKey: .showSpeed) ?? true
+        preferredCore = try c.decodeIfPresent([String: String].self, forKey: .preferredCore) ?? [:]
+        preferredRenderer = try c.decodeIfPresent([String: String].self, forKey: .preferredRenderer) ?? [:]
+        buttonMaps = try c.decodeIfPresent([String: ButtonMap].self, forKey: .buttonMaps) ?? [:]
+    }
 
     static let key = "settings.v1"
 

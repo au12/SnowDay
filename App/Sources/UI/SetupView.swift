@@ -188,6 +188,7 @@ struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
     @State private var changingServer = false
     @State private var showLicences = false
+    @State private var showControllers = false
 
     private static let keepSizes: [Int64] = [8, 16, 32]
 
@@ -198,6 +199,8 @@ struct SettingsView: View {
                 SetupView(purpose: .games) { changingServer = false }
             } else if showLicences {
                 LicencesView { showLicences = false }
+            } else if showControllers {
+                ControllersView { showControllers = false }
             } else {
                 VStack(alignment: .leading, spacing: 18) {
                     PixelLabel("SETTINGS", size: 30, color: Theme.ice).padding(.bottom, 10)
@@ -209,7 +212,8 @@ struct SettingsView: View {
                         model.updateSettings { $0.filter = next }
                     }
                     row("Speed readout while playing", model.settings.showSpeed ? "On" : "Off") { model.updateSettings { $0.showSpeed.toggle() } }
-                    ForEach([Console.ps1, Console.n64], id: \.self) { console in
+                    row("Controllers", controllersLabel) { showControllers = true }
+                    ForEach([Console.ps1, Console.n64, Console.gamecube], id: \.self) { console in
                         row("\(console.name) emulator", emulatorLabel(console)) { cycleEmulator(console) }
                     }
                     row("Look for new games", model.scanning ? "Looking… \(model.scanCount) files" : "\(model.library.games.count) games found") { Task { await model.rescan() } }
@@ -223,6 +227,9 @@ struct SettingsView: View {
             }
         }
         .toolbar(.hidden, for: .navigationBar)
+        #if targetEnvironment(simulator)
+        .onAppear { if UserDefaults.standard.string(forKey: "SnowDayScreen") == "controllers" { showControllers = true } }
+        #endif
     }
 
     private func row(_ name: String, _ value: String, action: @escaping () -> Void) -> some View {
@@ -235,6 +242,13 @@ struct SettingsView: View {
             .frame(maxWidth: 1300)
         }
         .buttonStyle(FlatButtonStyle(accent: Theme.pink))
+    }
+
+    private var controllersLabel: String {
+        let pads = ControllerHub.shared.count
+        let changed = model.settings.buttonMaps.values.filter { !$0.isStandard }.count
+        let padText = pads == 0 ? "None connected" : pads == 1 ? "1 connected" : "\(pads) connected"
+        return changed == 0 ? padText : "\(padText) · \(changed) remapped"
     }
 
     private var keepLabel: String {
@@ -302,6 +316,7 @@ struct LicencesView: View {
                     }
                     Text("AMSMB2 and libsmb2 · LGPL-2.1 · github.com/amosavian/AMSMB2").font(Theme.body(24)).foregroundStyle(Theme.dim)
                     Text("libretro API header · MIT · github.com/libretro/libretro-common").font(Theme.body(24)).foregroundStyle(Theme.dim)
+                    Text("Box art · fetched on demand from libretro-thumbnails (github.com/libretro-thumbnails) and kept on your share · the art belongs to its publishers").font(Theme.body(24)).foregroundStyle(Theme.dim)
                     Text("Press Start 2P typeface · SIL Open Font License 1.1 · Cody \"CodeMan38\" Boisclair").font(Theme.body(24)).foregroundStyle(Theme.dim)
                 }
                 .focusable()

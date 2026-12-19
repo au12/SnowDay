@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- **Move any button.** Settings, Controllers: pick a console, choose one of its buttons and press the controller button you want for it. The button it replaces takes the old job, so nothing is ever unreachable. Each console keeps its own layout, with the console's own button names (Cross and Circle on PlayStation, Z on Nintendo 64), and the controller's own symbols.
+- **GameCube emulator choice** in Settings, next to PlayStation and Nintendo 64.
 - **Box art.** Found by the game's file name in libretro's thumbnail collection, kept on the Apple TV and copied to `Snow Day/art` on the share. Games without art keep a cover drawn from their name.
 
 ## v0.1.0 — 2026-12-18

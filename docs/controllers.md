@@ -24,3 +24,13 @@ On the 2D consoles the triggers aren't game buttons: **hold the left trigger to 
 fast-forward.**
 
 Remapping per console is planned for Phase 2 and is not built yet.
+
+
+## Moving buttons
+
+Settings, Controllers. Pick a console, choose one of its buttons, then press the controller button you want for
+it. The controller button you pressed hands its old job to the one that had the new job, so every console button
+stays reachable. Standard layout puts that console back. Layouts are per console and apply to every player.
+
+What can't be moved: the D-pad, the left stick, the right stick (always the Nintendo 64's C buttons), and on the
+2D consoles the triggers, which rewind and fast-forward there. GameCube has no layout screen yet.

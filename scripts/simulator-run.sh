@@ -63,6 +63,7 @@ launch 01-home;                              sleep 9;  picture 01-home;     echo
 launch 02-console -SnowDayScreen console;    sleep 8;  picture 02-console;  echo "console: running $(alive)"
 launch 03-search -SnowDayScreen search;      sleep 8;  picture 03-search;   echo "search: running $(alive)"
 launch 04-settings -SnowDayScreen settings;  sleep 8;  picture 04-settings; echo "settings: running $(alive)"
+launch 04b-controllers -SnowDayScreen controllers; sleep 8; picture 04b-controllers; echo "controllers: running $(alive)"
 launch 05-setup -SnowDayScreen setup;        sleep 8;  picture 05-setup;    echo "setup: running $(alive)"
 launch 06-playing -SnowDayPlay "Snowball Fight.nes" -SnowDayQuitAfter 40
 sleep 15; picture 06-playing; say "playing: running $(alive)"
