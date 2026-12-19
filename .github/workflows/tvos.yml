@@ -28,8 +28,14 @@ permissions:
   contents: read
 
 jobs:
+  cores:
+    name: Cores
+    uses: ./.github/workflows/cores.yml
+
   build:
     name: Build
+    needs: cores
+    if: ${{ !cancelled() }}
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
@@ -43,8 +49,28 @@ jobs:
           xcodebuild -version
           xcodebuild -showsdks | grep -i tvos || true
 
-      - name: Emulator cores
-        run: scripts/fetch-cores.sh
+      - name: Cores built from source
+        uses: actions/download-artifact@v4
+        with:
+          pattern: core-*
+          path: Cores/build/appletvos
+          merge-multiple: true
+
+      - name: Fill gaps from the buildbot
+        run: |
+          # Any core that didn't build from source (and the GameCube stand-in, which isn't built here) comes from
+          # the libretro buildbot, and the manifest says so.
+          missing=""
+          while IFS='|' read -r name rest; do
+            case "$name" in \#*) continue ;; esac
+            name="$(printf '%s' "$name" | tr -d '[:space:]')"
+            [ -z "$name" ] && continue
+            [ -d "Cores/build/appletvos/$name.framework" ] || missing="$missing $name"
+          done < Cores/cores.lock
+          echo "From the buildbot:${missing:- none}"
+          if [ -n "$missing" ]; then scripts/fetch-cores.sh $missing; fi
+          scripts/core-manifest.sh "$missing"
+          ls Cores/build/appletvos
 
       - name: Generate Xcode project
         run: |

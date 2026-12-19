@@ -2,12 +2,17 @@ name: Cores from source
 
 # Started by hand. Builds each emulator core for Apple TV at the commit pinned in Cores/cores.lock, one job per
 # core so they run side by side. Each job uploads its framework as an artifact. This is
-# how release builds are meant to get their cores; until every core builds here, the app uses the buildbot's.
+# how the app gets its cores: tvos.yml calls this, then fills any gap from the libretro buildbot.
 on:
   workflow_dispatch:
     inputs:
       cores:
         description: Cores to build (space separated), or empty for all
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      cores:
         type: string
         default: ''
 
