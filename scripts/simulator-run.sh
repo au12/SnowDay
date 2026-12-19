@@ -75,7 +75,7 @@ fi
 
 # The same game again, this time from a real SMB server on this Mac, if one was started (scripts/mac-samba.sh).
 if [ "${WITH_SMB:-1}" = "1" ]; then
-  smbshare="$(mktemp -d)/smb"
+  smbshare="/tmp/snowday-smb-share"
   "$ROOT/scripts/make-demo-share.sh" "$smbshare" > /dev/null
   chmod -R a+rwX "$smbshare"
   "$ROOT/scripts/mac-samba.sh" start "$smbshare" > "$out/smb-env.txt" 2> "$out/smb-start.txt" && . "$out/smb-env.txt"

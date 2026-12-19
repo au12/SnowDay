@@ -40,6 +40,15 @@ case "${1:-}" in
   server min protocol = SMB2
   load printers = no
   disable spoolss = yes
+  # macOS has no POSIX ACLs and its own extended-attribute names: keep Samba off both, or creating anything fails
+  # with "access denied" even though the folder is writable.
+  store dos attributes = no
+  ea support = no
+  nt acl support = no
+  map acl inherit = no
+  inherit acls = no
+  create mask = 0666
+  directory mask = 0777
 [games]
   path = $share
   read only = no
