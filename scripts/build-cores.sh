@@ -48,7 +48,8 @@ while IFS='|' read -r name repo commit build file; do
   : > "$log"
   if [ -f "$ROOT/Cores/patches/$name.sh" ]; then
     echo "  prepare step: Cores/patches/$name.sh"
-    if ! (cd "$src" && bash "$ROOT/Cores/patches/$name.sh") >> "$log" 2>&1; then
+    # The prepare step may build tools for this Mac, so it doesn't get the tvOS deployment target.
+    if ! (cd "$src" && env -u TVOS_DEPLOYMENT_TARGET bash "$ROOT/Cores/patches/$name.sh") >> "$log" 2>&1; then
       echo "::warning::$name: the prepare step failed"; tail -20 "$log"; failed="$failed $name"; continue
     fi
   fi

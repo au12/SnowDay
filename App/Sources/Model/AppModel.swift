@@ -68,15 +68,29 @@ final class AppModel: ObservableObject {
         let screen = defaults.string(forKey: "SnowDayScreen") ?? ""
         log("Demo share at \(folder.path), screen '\(screen)'.")
         if screen == "setup" { stage = .setup; return }
-        let share = LocalShareClient(root: folder)
-        shareLabel = "test folder"
-        games = share
-        saves = share
-        shareOnline = true
-        await vault.attach(share)
-        await art.attach(share, folder: SharePath.join(AppInfo.shareFolder, "art"))
         library = Library()
-        await rescan()
+        if let smb = defaults.string(forKey: "SnowDaySMB") {
+            // A real SMB server on the Mac running the simulator: host:port/share, signed in as a test user.
+            let parts = smb.split(separator: "/", maxSplits: 1).map(String.init)
+            let hostPort = parts[0].split(separator: ":").map(String.init)
+            let address = ShareAddress(host: hostPort[0], port: hostPort.count > 1 ? Int(hostPort[1]) : nil,
+                                       share: parts.count > 1 ? parts[1] : "games", user: defaults.string(forKey: "SnowDayUser"))
+            Keychain.set(defaults.string(forKey: "SnowDayPassword"), account: address.keychainAccount)
+            settings.games = address
+            settings.saves = nil
+            log("Demo: SMB server \(address.displayName).")
+            await connect()
+            if library.games.isEmpty { await rescan() }
+        } else {
+            let share = LocalShareClient(root: folder)
+            shareLabel = "test folder"
+            games = share
+            saves = share
+            shareOnline = true
+            await vault.attach(share)
+            await art.attach(share, folder: SharePath.join(AppInfo.shareFolder, "art"))
+            await rescan()
+        }
         // Pretend a few were played, so Continue and Recent have something to show.
         for (index, game) in library.games.sorted(by: { $0.title < $1.title }).prefix(5).enumerated() {
             library.markPlayed(game.id, at: Date().addingTimeInterval(Double(-3600 * (index + 1))), seconds: Double(600 * (index + 1)))

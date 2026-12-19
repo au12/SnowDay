@@ -70,10 +70,29 @@ sleep 15; picture 06-playing; say "playing: running $(alive)"
 sleep 40; picture 07-after-quit; say "after quit: running $(alive)"
 launch 08-pause -SnowDayPlay "Sled Dog Derby.nes" -SnowDayScreen pause
 sleep 12; picture 08-pause; say "pause: running $(alive)"
+# The same game again, this time from a real SMB server on this Mac, if one was started (scripts/mac-samba.sh).
+if [ "${WITH_SMB:-1}" = "1" ]; then
+  smbshare="$(mktemp -d)/smb"
+  "$ROOT/scripts/make-demo-share.sh" "$smbshare" > /dev/null
+  chmod -R a+rwX "$smbshare"
+  "$ROOT/scripts/mac-samba.sh" start "$smbshare" > "$out/smb-env.txt" 2> "$out/smb-start.txt" && . "$out/smb-env.txt"
+  if grep -q SNOWDAY_SMB= "$out/smb-env.txt" 2> /dev/null; then
+    say "SMB server up: $SNOWDAY_SMB"
+    smbargs=(-SnowDaySMB "$SNOWDAY_SMB" -SnowDayUser "$SNOWDAY_SMB_USER" -SnowDayPassword "$SNOWDAY_SMB_PASSWORD")
+    launch 09-smb-home "${smbargs[@]}"; sleep 15; picture 09-smb-home; say "smb home: running $(alive)"
+    launch 10-smb-playing "${smbargs[@]}" -SnowDayPlay "Mitten Quest.nes" -SnowDayQuitAfter 30
+    sleep 15; picture 10-smb-playing; sleep 30; picture 11-smb-after-quit; say "smb after quit: running $(alive)"
+    (cd "$smbshare" && find "Snow Day" -type f 2> /dev/null | sort) > "$out/smb-share-files.txt"
+    "$ROOT/scripts/mac-samba.sh" stop
+  else
+    say "No SMB server; skipping that part"
+  fi
+fi
+
 stop_app
 # The simulator's own record of what the app printed.
 say "Collecting the simulator's log"
-t 120 xcrun simctl spawn "$udid" log show --last 4m --style compact --predicate 'process == "SnowDay" AND senderImagePath ENDSWITH "Foundation"' > "$out/system-log-full.txt" 2>/dev/null
+t 120 xcrun simctl spawn "$udid" log show --last 9m --style compact --predicate 'process == "SnowDay" AND senderImagePath ENDSWITH "Foundation"' > "$out/system-log-full.txt" 2>/dev/null
 tail -300 "$out/system-log-full.txt" | cut -c1-600 > "$out/system-log.txt"; rm -f "$out/system-log-full.txt"
 
 # What the app left on the pretend share: its log, the speed report, the saves.
@@ -90,6 +109,7 @@ done
 find "$out" -type f -size 0 -delete
 echo "== collected"; ls -la "$out"
 echo "== share files"; cat "$out/share-files.txt"
+echo "== SMB share files"; cat "$out/smb-share-files.txt" 2>/dev/null || echo "(no SMB run)"; cat "$out/smb-start.txt" 2>/dev/null
 echo "== speed report"; cat "$out/speed-report.txt" 2>/dev/null || echo "(none)"
 echo "== app log (last 60 lines)"; tail -60 "$out/snowday.log" 2>/dev/null || { echo "(none on the share; the simulator's record instead)"; grep -v "^$" "$out/system-log.txt" 2>/dev/null | tail -40; }
 ls "$out"/crash-* > /dev/null 2>&1 && { echo "::warning::The app crashed in the simulator"; head -60 "$out"/crash-*; }

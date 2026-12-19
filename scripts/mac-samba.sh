@@ -1,0 +1,59 @@
+#!/bin/bash
+# A Samba server on a macOS CI runner, so the simulator can reach a real SMB share on 127.0.0.1.
+# Uses Homebrew's Samba, not macOS's own file sharing. Needs sudo (CI runners have it without a password).
+#   scripts/mac-samba.sh start <folder to share>   prints SNOWDAY_SMB=host:port/share once it answers
+#   scripts/mac-samba.sh stop
+set -uo pipefail
+ROOT=/tmp/snowday-mac-samba
+PORT=4455
+USER_NAME="$(id -un)"
+PASSWORD="hold-the-picture"
+case "${1:-}" in
+  start)
+    share="$2"
+    brew list samba > /dev/null 2>&1 || brew install samba > /dev/null 2>&1 || { echo "Homebrew's Samba wouldn't install" >&2; exit 1; }
+    prefix="$(brew --prefix samba)"
+    smbd="$(ls "$prefix"/sbin/smbd "$prefix"/bin/smbd 2>/dev/null | head -1)"
+    smbpasswd="$(ls "$prefix"/bin/smbpasswd "$prefix"/sbin/smbpasswd 2>/dev/null | head -1)"
+    [ -x "$smbd" ] && [ -x "$smbpasswd" ] || { echo "No smbd or smbpasswd under $prefix" >&2; exit 1; }
+    mkdir -p "$ROOT"/{lock,state,cache,private,log,ncalrpc,pid}
+    cat > "$ROOT/smb.conf" <<CONF
+[global]
+  workgroup = WORKGROUP
+  server role = standalone server
+  security = user
+  smb ports = $PORT
+  bind interfaces only = yes
+  interfaces = 127.0.0.1
+  log file = $ROOT/log/log.%m
+  log level = 2
+  pid directory = $ROOT/pid
+  lock directory = $ROOT/lock
+  state directory = $ROOT/state
+  cache directory = $ROOT/cache
+  private dir = $ROOT/private
+  ncalrpc dir = $ROOT/ncalrpc
+  passdb backend = tdbsam
+  server min protocol = SMB2
+  load printers = no
+  disable spoolss = yes
+[games]
+  path = $share
+  read only = no
+  guest ok = no
+  valid users = $USER_NAME
+  force user = $USER_NAME
+CONF
+    printf '%s\n%s\n' "$PASSWORD" "$PASSWORD" | sudo "$smbpasswd" -c "$ROOT/smb.conf" -s -a "$USER_NAME" > /dev/null
+    sudo "$smbd" -D -s "$ROOT/smb.conf"
+    for _ in $(seq 1 30); do
+      nc -z 127.0.0.1 $PORT 2> /dev/null && { echo "SNOWDAY_SMB=127.0.0.1:$PORT/games"; echo "SNOWDAY_SMB_USER=$USER_NAME"; echo "SNOWDAY_SMB_PASSWORD=$PASSWORD"; exit 0; }
+      sleep 1
+    done
+    echo "smbd didn't answer on $PORT" >&2; tail -30 "$ROOT"/log/* >&2 2>/dev/null; exit 1
+    ;;
+  stop)
+    sudo pkill -f "smbd.*$ROOT" 2> /dev/null; exit 0
+    ;;
+  *) sed -n 2,6p "$0"; exit 1 ;;
+esac
