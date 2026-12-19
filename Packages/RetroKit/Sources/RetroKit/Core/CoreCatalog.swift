@@ -91,7 +91,19 @@ public enum CoreCatalog {
         baseOptions: ["cpu": "cached-interpreter"],
         renderers: [.init(id: "metal", name: "Metal", video: .metal, options: [:])])
 
-    public static let all: [CoreDescriptor] = [mesen, bsnes, sameboy, mgba, swanstation, beetlePSX, pcsxRearmed, mupen, dolphin]
+    /// For the speed test only. The GameCube engine that is meant to ship is the iCube build above, which needs its
+    /// own adapter. Until that exists, libretro's build of Dolphin runs in the host the other consoles use, so the
+    /// speed report can have GameCube numbers. It turns its own recompiler off when the host says there is no JIT;
+    /// the options below say the same thing outright and keep it from reserving a 12 GB address range.
+    public static let dolphinLibretro = CoreDescriptor(
+        id: "dolphin-libretro", name: "Dolphin (libretro build, speed test)", engine: .libretro, framework: "dolphin_libretro",
+        consoles: [.gamecube], license: "GPL-2.0-or-later", source: "https://github.com/libretro/dolphin",
+        baseOptions: ["dolphin_cpu_core": "5", "dolphin_dsp_jit": "disabled", "dolphin_fastmem": "disabled",
+                      "dolphin_fastmem_arena": "disabled", "dolphin_efb_scale": "1", "dolphin_osd_enabled": "disabled"],
+        renderers: [.init(id: "gles", name: "OpenGL ES", video: .gles, options: ["dolphin_renderer": "Hardware"]),
+                    .init(id: "software", name: "Software", video: .software, options: ["dolphin_renderer": "Software"])])
+
+    public static let all: [CoreDescriptor] = [mesen, bsnes, sameboy, mgba, swanstation, beetlePSX, pcsxRearmed, mupen, dolphinLibretro, dolphin]
 
     /// Cores for a console, first choice first. Phase 0's numbers decide the order for PS1 and the renderer for N64.
     public static func cores(for console: Console) -> [CoreDescriptor] {

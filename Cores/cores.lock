@@ -9,3 +9,4 @@ swanstation_libretro      | https://github.com/libretro/swanstation             
 mednafen_psx_hw_libretro  | https://github.com/libretro/beetle-psx-libretro     | 998112473c8b3b4ba9eef4298e3e10c7833db642 | make:. HAVE_HW=1       | mednafen_psx_hw_libretro_tvos.dylib.zip
 pcsx_rearmed_libretro     | https://github.com/libretro/pcsx_rearmed            | e18c57469424764a191275868fa292da5899cb42 | make:. -f Makefile.libretro | pcsx_rearmed_libretro_tvos.dylib.zip
 mupen64plus_next_libretro | https://github.com/libretro/mupen64plus-libretro-nx | 8623e490a8773fcb6c10f424cebbdb0ac44e88ea | make:.                 | mupen64plus_next_libretro_tvos.dylib.zip
+dolphin_libretro          | https://github.com/libretro/dolphin                 | 255dd775a7b32dd3f92fb6f82a82d2bcf93f8bc0 | cmake                  | dolphin_libretro.dylib.zip

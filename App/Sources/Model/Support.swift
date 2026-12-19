@@ -142,7 +142,7 @@ final class AppLog: @unchecked Sendable {
         if lines.count > 4000 { lines.removeFirst(lines.count - 4000) }
         lock.unlock()
         #if DEBUG
-        print(line)
+        NSLog("%@", line)
         #endif
     }
 

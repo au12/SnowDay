@@ -36,13 +36,15 @@ jobs:
           grep -q "BUILD SUCCEEDED" sim.log
 
       - name: Run it in the simulator
+        timeout-minutes: 20
         run: scripts/simulator-run.sh build-sim/Build/Products/Debug-appletvsimulator/SnowDay.app shots
 
       - name: Push to the app-screens branch
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd shots
+          mkdir -p shots && cd shots
           echo "Simulator run of ${GITHUB_SHA} on $(date -u +%Y-%m-%dT%H:%MZ). Not an Apple TV." > README.md
           git init -q -b app-screens
           git config user.name "github-actions[bot]"
